@@ -1,0 +1,32 @@
+/* gate.css: password overlay for dashboards.korykeadle.com */
+html.gate-locked body > :not(#gate-overlay) { visibility: hidden !important; }
+html.gate-locked { overflow: hidden; }
+
+#gate-overlay {
+  position: fixed; inset: 0; z-index: 2147483000;
+  display: grid; place-items: center; padding: 1.25rem;
+  background: #0f1115;
+  color: #e8e6e1;
+  font-family: "Source Sans 3", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  visibility: visible !important;
+}
+#gate-overlay .gate-card {
+  width: min(100%, 24rem);
+  background: #171a21; border: 1px solid #2a2f3a; border-radius: 10px;
+  padding: 2.25rem 2rem 1.9rem; text-align: center;
+  box-shadow: 0 24px 60px -30px rgba(0,0,0,.8);
+}
+#gate-overlay .gate-lock { width: 3rem; height: 3rem; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid #3a4150; color: #c9b48f; }
+#gate-overlay .gate-lock svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#gate-overlay .gate-title { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-size: 1.7rem; margin: 0 0 .4rem; color: #f3f0ea; }
+#gate-overlay .gate-text { margin: 0 0 1.5rem; color: #a7adba; font-size: .98rem; }
+#gate-overlay .gate-label { display: block; text-align: left; font-size: .85rem; font-weight: 600; letter-spacing: .04em; color: #c5cad4; margin-bottom: .4rem; }
+#gate-overlay .gate-input { width: 100%; box-sizing: border-box; padding: .7rem .8rem; font-size: 1.05rem; border-radius: 6px; border: 1px solid #3a4150; background: #0f1115; color: #f3f0ea; }
+#gate-overlay .gate-input:focus { outline: 2px solid #c9b48f; outline-offset: 2px; }
+#gate-overlay .gate-input[aria-invalid="true"] { border-color: #e07a6a; }
+#gate-overlay .gate-error { color: #f0a296; font-size: .92rem; text-align: left; margin: .5rem 0 0; }
+#gate-overlay .gate-button { width: 100%; margin-top: 1.1rem; padding: .75rem 1rem; font-size: 1rem; font-weight: 600; border: 0; border-radius: 6px; background: #e8e2d6; color: #1b1a18; cursor: pointer; }
+#gate-overlay .gate-button:hover { background: #fff; }
+#gate-overlay .gate-button:focus-visible, #gate-overlay .gate-back:focus-visible { outline: 2px solid #c9b48f; outline-offset: 3px; }
+#gate-overlay .gate-back { display: inline-block; margin-top: 1.3rem; color: #a7adba; font-size: .92rem; text-decoration: none; }
+#gate-overlay .gate-back:hover { color: #f3f0ea; }
