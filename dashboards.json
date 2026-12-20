@@ -30,6 +30,16 @@
       "access": "public"
     },
     {
+      "name": "Weather",
+      "description": "Current conditions, 24-hour and 7-day forecast, National Weather Service alerts, and an animated NEXRAD Doppler radar loop with GOES infrared and visible satellite layers. Search any city or use your location.",
+      "url": "https://dashboards.korykeadle.com/weather/",
+      "category": "Dashboards",
+      "bot": "Dashboard Manager",
+      "icon": "🌦️",
+      "updated": "2026-12-20",
+      "access": "public"
+    },
+    {
       "name": "Grok Dashboard",
       "description": "Home base for Kory's Grok bots and projects: bot pages, project cards, My AI Apps links, Grok Files, and semantic search across research and prompts.",
       "url": "https://dashboards.korykeadle.com/grok-dashboard/",
