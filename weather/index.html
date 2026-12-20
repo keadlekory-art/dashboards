@@ -86,7 +86,7 @@ main{max-width:1240px;margin:0 auto;padding:20px}
 
 <style>
 .mapcard{padding:0;overflow:hidden;display:flex;flex-direction:column}
-#map{height:clamp(360px,52vh,560px);background:#0b0d10;flex:1}
+#map{height:clamp(360px,52vh,560px);min-height:360px;background:#0b0d10;flex:1 1 auto}
 .mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;border-top:1px solid var(--border)}
 #play{width:44px;padding:0;font-size:16px}
 #frame{flex:1 1 140px;accent-color:var(--accent);min-height:44px}
@@ -144,7 +144,7 @@ footer{max-width:1240px;margin:0 auto;padding:8px 20px 32px;color:var(--muted);f
   </div>
   <p id="err" role="alert"></p>
 </main>
-<footer>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Radar (NEXRAD) and GOES satellite: <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a>. Alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>. Radar and satellite cover the United States. Updates every 10 minutes.</footer>
+<footer>Forecast: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, with the National Weather Service as backup. Radar (NEXRAD) and GOES satellite: <a href="https://mesonet.agron.iastate.edu/" target="_blank" rel="noopener">Iowa Environmental Mesonet</a>. Alerts: <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a>. Radar and satellite cover the United States. Updates every 10 minutes.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -193,8 +193,34 @@ async function loadWeather(){
   try{
     const r=await fetch(u);const d=await r.json();
     if(!r.ok||d.error)throw new Error(d.reason||r.status);
-    render(d);
-  }catch(e){$('err').textContent='Couldn’t load the forecast right now ('+e.message+'). It will try again in a few minutes.'}
+    render(d);return;
+  }catch(e){}
+  try{render(await fromNWS())}
+  catch(e){$('err').textContent='Couldn’t load the forecast right now. It will try again in a few minutes.'}
+}
+
+/* Backup source: National Weather Service (US only), shaped like Open-Meteo's reply */
+function textCode(t){t=(t||'').toLowerCase();
+  if(/thunder|t-storm/.test(t))return 95;if(/snow|flurr|sleet/.test(t))return 73;if(/freezing/.test(t))return 66;
+  if(/shower/.test(t))return 80;if(/drizzle/.test(t))return 53;if(/rain/.test(t))return /heavy/.test(t)?65:/light|slight|chance/.test(t)?61:63;
+  if(/fog|haze|smoke/.test(t))return 45;if(/overcast|^cloudy|mostly cloudy/.test(t))return 3;if(/partly|mostly sunny|mostly clear/.test(t))return 2;return 0}
+async function fromNWS(){
+  const F=unit==='F',cv=v=>v==null?null:F?v:(v-32)*5/9,H={headers:{Accept:'application/geo+json'}};
+  const pt=await (await fetch(`https://api.weather.gov/points/${loc.lat.toFixed(4)},${loc.lon.toFixed(4)}`,H)).json();
+  const [hr,dy]=await Promise.all([fetch(pt.properties.forecastHourly,H).then(r=>r.json()),fetch(pt.properties.forecast,H).then(r=>r.json())]);
+  const hp=hr.properties.periods,dp=dy.properties.periods,mph=w=>+((w||'').match(/\d+/g)||[0]).pop();
+  const dirs={N:0,NNE:22,NE:45,ENE:67,E:90,ESE:112,SE:135,SSE:157,S:180,SSW:202,SW:225,WSW:247,W:270,WNW:292,NW:315,NNW:337};
+  const c=hp[0],days={};
+  dp.forEach(p=>{const k=p.startTime.slice(0,10),d=days[k]||(days[k]={hi:null,lo:null,code:null,pop:0});
+    if(p.isDaytime){d.hi=p.temperature;d.code=textCode(p.shortForecast)}else{d.lo=p.temperature;if(d.code==null)d.code=textCode(p.shortForecast)}
+    d.pop=Math.max(d.pop,p.probabilityOfPrecipitation?.value||0)});
+  const keys=Object.keys(days).slice(0,7);
+  keys.forEach((k,i)=>{const d=days[k];if(d.lo==null)d.lo=days[keys[i+1]]?.lo??d.hi;if(d.hi==null)d.hi=hp.slice(0,12).reduce((m,p)=>Math.max(m,p.temperature),d.lo)});
+  const ws=w=>F?mph(w):mph(w)*1.609;
+  return {current:{time:c.startTime.slice(0,16),temperature_2m:cv(c.temperature),apparent_temperature:null,relative_humidity_2m:c.relativeHumidity?.value??null,is_day:c.isDaytime?1:0,weather_code:textCode(c.shortForecast),pressure_msl:null,wind_speed_10m:ws(c.windSpeed),wind_direction_10m:dirs[c.windDirection]??0,wind_gusts_10m:null},
+    hourly:{time:hp.map(p=>p.startTime.slice(0,16)),temperature_2m:hp.map(p=>cv(p.temperature)),precipitation_probability:hp.map(p=>p.probabilityOfPrecipitation?.value||0),weather_code:hp.map(p=>textCode(p.shortForecast)),is_day:hp.map(p=>p.isDaytime?1:0)},
+    daily:{time:keys,weather_code:keys.map(k=>days[k].code),temperature_2m_max:keys.map(k=>cv(days[k].hi)),temperature_2m_min:keys.map(k=>cv(days[k].lo)),precipitation_probability_max:keys.map(k=>days[k].pop),sunrise:null,sunset:null,uv_index_max:null},
+    source:'National Weather Service'};
 }
 
 function render(d){
@@ -204,17 +230,18 @@ function render(d){
   $('nowIcon').innerHTML=icon(c.weather_code,c.is_day);
   $('temp').textContent=Math.round(c.temperature_2m)+'°';
   $('cond').textContent=WX[c.weather_code]||'—';
-  $('hilo').textContent=`High ${Math.round(dl.temperature_2m_max[0])}° · Low ${Math.round(dl.temperature_2m_min[0])}° · Feels like ${Math.round(c.apparent_temperature)}°`;
+  $('hilo').textContent=`High ${Math.round(dl.temperature_2m_max[0])}° · Low ${Math.round(dl.temperature_2m_min[0])}°`+(c.apparent_temperature!=null?` · Feels like ${Math.round(c.apparent_temperature)}°`:'');
+  if(d.source)$('updated').textContent+=' · from the '+d.source;
   const facts=[
     ['Wind',`${Math.round(c.wind_speed_10m)} ${ws} ${compass(c.wind_direction_10m)}`],
-    ['Gusts',`${Math.round(c.wind_gusts_10m)} ${ws}`],
-    ['Humidity',c.relative_humidity_2m+'%'],
+    ['Gusts',c.wind_gusts_10m!=null&&`${Math.round(c.wind_gusts_10m)} ${ws}`],
+    ['Humidity',c.relative_humidity_2m!=null&&Math.round(c.relative_humidity_2m)+'%'],
     ['Chance of rain',(dl.precipitation_probability_max[0]??0)+'% today'],
-    ['Pressure',F?(c.pressure_msl*0.02953).toFixed(2)+' inHg':Math.round(c.pressure_msl)+' hPa'],
-    ['UV index',Math.round(dl.uv_index_max[0]??0)],
-    ['Sunrise',timeLabel(dl.sunrise[0])],
-    ['Sunset',timeLabel(dl.sunset[0])]
-  ];
+    ['Pressure',c.pressure_msl!=null&&(F?(c.pressure_msl*0.02953).toFixed(2)+' inHg':Math.round(c.pressure_msl)+' hPa')],
+    ['UV index',dl.uv_index_max&&Math.round(dl.uv_index_max[0]??0)],
+    ['Sunrise',dl.sunrise&&timeLabel(dl.sunrise[0])],
+    ['Sunset',dl.sunset&&timeLabel(dl.sunset[0])]
+  ].filter(f=>f[1]!==false&&f[1]!=null&&f[1]!=='');
   $('facts').innerHTML=facts.map(([k,v])=>`<div class="fact"><b>${esc(v)}</b><span>${k}</span></div>`).join('');
 
   let i0=h.time.findIndex(t=>t>=c.time.slice(0,13)+':00');if(i0<0)i0=0;
