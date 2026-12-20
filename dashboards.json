@@ -20,6 +20,16 @@
   ],
   "dashboards": [
     {
+      "name": "Start Page",
+      "description": "Browser start page with a clock, web search and website shortcuts you can add, edit, reorder and back up. Set it as Chrome's startup page.",
+      "url": "https://dashboards.korykeadle.com/start-page/",
+      "category": "Dashboards",
+      "bot": "Dashboard Manager",
+      "icon": "🏠",
+      "updated": "2026-12-20",
+      "access": "public"
+    },
+    {
       "name": "Grok Dashboard",
       "description": "Home base for Kory's Grok bots and projects: bot pages, project cards, My AI Apps links, Grok Files, and semantic search across research and prompts.",
       "url": "https://dashboards.korykeadle.com/grok-dashboard/",

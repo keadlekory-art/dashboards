@@ -1,6 +1,6 @@
 # Kory's Dashboards (hub)
 
-A static landing page that lists every dashboard as a card. Live at https://dashboards.korykeadle.com/ (password gate). Includes the Grok dashboard under /grok-dashboard/.
+A static landing page that lists every dashboard as a card. Live at https://dashboards.korykeadle.com/ (password gate). Includes the Grok dashboard under /grok-dashboard/ and a browser start page under /start-page/.
 
 Everything on the page comes from **dashboards.json**. Adding a dashboard means adding one entry.
 
