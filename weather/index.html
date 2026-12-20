@@ -266,8 +266,9 @@ async function loadAlerts(){
 /* ---------- map ---------- */
 const map=L.map('map',{zoomControl:true,attributionControl:true}).setView([loc.lat,loc.lon],7);
 map.createPane('labels');map.getPane('labels').style.zIndex=450;map.getPane('labels').style.pointerEvents='none';
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png',{maxZoom:12,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png',{maxZoom:12,pane:'labels'}).addTo(map);
+const ESRI='https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/';
+L.tileLayer(ESRI+'World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,attribution:'Basemap &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'}).addTo(map);
+L.tileLayer(ESRI+'World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:12,pane:'labels'}).addTo(map);
 let marker=L.circleMarker([loc.lat,loc.lon],{radius:7,color:'#fff',weight:2,fillColor:'#4f8cff',fillOpacity:1,pane:'labels'}).addTo(map);
 
 const IEM='https://mesonet{s}.agron.iastate.edu/cache/tile.py/1.0.0/';
