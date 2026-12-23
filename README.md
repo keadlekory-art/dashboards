@@ -59,4 +59,5 @@ python3 -m http.server 8000   # then open http://localhost:8000
 - `css/style.css`: sampler front-panel theme (home, Claude and Gemini pages)
 - `js/panel.js`: icons and waveforms
 - `js/app.js`: renders cards, category chips and search (press `/` for Google search)
+- `js/notes.js`: the Notes window. Drafts stay in the browser. Set `CLIENT_ID` to turn on direct saving to Google Drive
 - `dashboards.json`: the data

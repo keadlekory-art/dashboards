@@ -16,7 +16,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="top wrap">
     <h1><a href="/">Kory's Dashboards</a></h1>
-    <nav aria-label="Main"><a href="/start-page/">Start page</a><a href="/weather/">Weather</a><a href="#library">Library</a><a href="#about-me">About me</a><a href="#" data-gate-lock>Lock</a></nav>
+    <nav aria-label="Main"><a href="/start-page/">Start page</a><a href="/weather/">Weather</a><a href="#notes">Notes</a><a href="#library">Library</a><a href="#about-me">About me</a><a href="#" data-gate-lock>Lock</a></nav>
   </header>
 
   <main id="main" class="wrap-main">
@@ -53,6 +53,29 @@
         <p>Google's AI tools, prompt notes and Flow projects.</p>
         <ul><li><a href="/gemini-dashboard/#tools">Tools</a></li><li><a href="/gemini-dashboard/#prompts">Prompts</a></li><li><a href="https://drive.google.com/drive/folders/1E-KsyxthrW4dgKJtl0Qs5Cp7mxRZWAob" target="_blank" rel="noopener noreferrer">Flow projects</a></li></ul>
       </article>
+    </section>
+
+    <section class="bank" id="notes" aria-labelledby="notes-h">
+      <h2 id="notes-h">Notes</h2>
+      <div class="notes screen">
+        <div class="note-edit">
+          <label for="note-title">Title</label>
+          <input id="note-title" maxlength="120" autocomplete="off">
+          <label for="note-body">Note</label>
+          <textarea id="note-body" rows="9"></textarea>
+          <div class="note-actions">
+            <button class="key" type="button" id="note-save">Save to Google Drive</button>
+            <button class="key alt" type="button" id="note-new">New note</button>
+            <button class="key alt" type="button" id="note-delete" hidden>Delete</button>
+          </div>
+          <p class="note-status" id="note-status" role="status"></p>
+        </div>
+        <div class="note-side">
+          <h3>Your notes</h3>
+          <ul id="note-list"></ul>
+          <p id="note-empty">Nothing here yet.</p>
+        </div>
+      </div>
     </section>
 
     <section class="bank" aria-labelledby="tools-h">
@@ -115,5 +138,6 @@
 
   <script src="/js/panel.js"></script>
   <script src="/js/app.js"></script>
+  <script src="/js/notes.js"></script>
 </body>
 </html>
