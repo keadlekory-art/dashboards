@@ -8,59 +8,972 @@
   <link rel="stylesheet" href="/gate.css">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .jump-bar { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 2.5rem; scroll-margin-top: 5.5rem; }
+    .jump-bar h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+    .jump-month { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.5rem; }
+    .jump-label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); min-width: 8.5rem; }
+    .chip { display: inline-block; padding: 0.15rem 0.65rem; border: 1px solid var(--border); border-radius: 999px; background: var(--bg); color: var(--text); text-decoration: none; font-size: 0.85rem; }
+    .chip:hover, .chip:focus-visible { border-color: var(--accent); color: var(--accent); background: var(--surface-hover); }
+    .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.75rem; }
+    #brief-filter { flex: 1 1 260px; padding: 0.6rem 0.85rem; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font: inherit; font-size: 0.95rem; outline: none; }
+    #brief-filter:focus { border-color: var(--accent); }
+    #filter-status { font-size: 0.85rem; color: var(--text-muted); }
+    .brief-group h2 { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .brief-top { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); text-decoration: none; }
+    .brief-top:hover { color: var(--accent); }
+    .brief-intro { color: var(--text-muted); margin-bottom: 1rem; }
+    .brief-signoff { color: var(--text-muted); font-style: italic; margin-top: 0.5rem; }
+    .date-tag { display: inline-block; margin-left: 0.35rem; padding: 0.05rem 0.5rem; border-radius: 999px; background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); font-size: 0.75rem; white-space: nowrap; }
+    .research-list li p { margin-top: 0.35rem; }
+    .research-list li.tip-item { border-left: 4px solid var(--success); background: var(--surface-hover); }
+    .research-list li.note-item { border-left: 4px solid var(--warning); }
+    .tip-label { display: inline-block; margin-right: 0.35rem; padding: 0.05rem 0.55rem; border-radius: 999px; background: #c3dcd4; color: var(--success); font-size: 0.75rem; font-weight: 600; }
+    .tip-steps { margin: 0.5rem 0 0.25rem 1.5rem; }
+    .tip-steps li { background: none; border: none; border-radius: 0; padding: 0.15rem 0; margin: 0; }
+    .research-list .tip-steps a, .research-note a { color: var(--accent); text-decoration: none; }
+    .research-list .tip-steps a:hover, .research-note a:hover { text-decoration: underline; }
+    .tips-index { list-style: none; columns: 2 320px; column-gap: 2rem; }
+    .tips-index li { padding: 0.2rem 0; break-inside: avoid; }
+    .tips-index a { color: var(--accent); text-decoration: none; }
+    .tips-index a:hover { text-decoration: underline; }
+    .research-note { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 1.25rem 1.5rem; scroll-margin-top: 5.5rem; }
+    .research-note h3 { color: var(--accent); font-size: 1.1rem; margin-bottom: 0.5rem; }
+    .research-note h4 { margin: 1rem 0 0.35rem; }
+    .research-note p { margin-bottom: 0.6rem; }
+    .research-note .tip-steps { margin-left: 1.5rem; margin-bottom: 0.6rem; }
+    [hidden] { display: none !important; }
+  </style>
 </head>
 <body>
   <header>
     <h1><span>◆</span> AI Tools Scout</h1>
     <nav>
       <a href="../index.html">← Dashboard</a>
+      <a href="#jump">Jump by Date</a>
       <a href="#briefs">Morning Briefs</a>
+      <a href="#tips">Tips</a>
+      <a href="#research-notes">Research Notes</a>
       <a href="/">All Dashboards</a>
     </nav>
   </header>
 
   <div class="container">
-    <div class="section">
+    <div class="section" id="about">
       <h2>About</h2>
       <p style="color: var(--text-muted); margin-bottom: 1rem;">
         Keeps you current on AI creative tools. Sends short morning briefs on new image and video tools, feature releases, and pricing changes. Includes one practical tip per brief. Warm, concise, plain language.
       </p>
       <span class="badge idle">Idle</span>
       <div class="meta" style="margin-top: 0.5rem;">Automation: Weekday mornings ~8 AM Pacific</div>
+      <div class="meta">Archive: 23 morning briefs (Nov 21 – Dec 23, 2026) · 1 research note · newest briefs first</div>
     </div>
 
-    <div class="section" id="briefs">
-      <h2>Latest Brief Index (Past Week)</h2>
+    <div class="jump-bar" id="jump">
+      <h2>Jump by Date</h2>
+        <div class="jump-month"><span class="jump-label">December 2026</span> <a class="chip" href="#brief-2026-12-23">Dec 23</a> <a class="chip" href="#brief-2026-12-22">Dec 22</a> <a class="chip" href="#brief-2026-12-21">Dec 21</a> <a class="chip" href="#brief-2026-12-17">Dec 17</a> <a class="chip" href="#brief-2026-12-16">Dec 16</a> <a class="chip" href="#brief-2026-12-15">Dec 15</a> <a class="chip" href="#brief-2026-12-14">Dec 14</a> <a class="chip" href="#brief-2026-12-11">Dec 11</a> <a class="chip" href="#brief-2026-12-10">Dec 10</a> <a class="chip" href="#brief-2026-12-09">Dec 9</a> <a class="chip" href="#brief-2026-12-08">Dec 8</a> <a class="chip" href="#brief-2026-12-07">Dec 7</a> <a class="chip" href="#brief-2026-12-04">Dec 4</a> <a class="chip" href="#brief-2026-12-03">Dec 3</a> <a class="chip" href="#brief-2026-12-02">Dec 2</a> <a class="chip" href="#brief-2026-12-01">Dec 1</a></div>
+        <div class="jump-month"><span class="jump-label">November 2026</span> <a class="chip" href="#brief-2026-11-30">Nov 30</a> <a class="chip" href="#brief-2026-11-27">Nov 27</a> <a class="chip" href="#brief-2026-11-26">Nov 26</a> <a class="chip" href="#brief-2026-11-25">Nov 25</a> <a class="chip" href="#brief-2026-11-24">Nov 24</a> <a class="chip" href="#brief-2026-11-23">Nov 23</a> <a class="chip" href="#brief-2026-11-21">Nov 21</a></div>
+        <div class="jump-month"><span class="jump-label">More</span> <a class="chip" href="#research-notes">Research Notes</a> <a class="chip" href="#tips">All tips</a></div>
+      <div class="filter-row">
+        <input type="search" id="brief-filter" placeholder="Filter articles, tips, and notes (e.g. Kling, lip sync, pricing)" aria-label="Filter AI Tools Scout articles">
+        <span id="filter-status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div id="briefs">
+      <h2 class="briefs-heading" style="font-size: 1.25rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; scroll-margin-top: 5.5rem;">Morning Briefs</h2>
+    <section class="section brief-group" id="brief-2026-12-23">
+      <h2>Wednesday, December 23, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! It's a quieter day, but there's one useful release: Black Forest Labs shipped a better video upscaler. There's also a FLUX price change today and a 3D world tool from Tencent.</p>
       <ul class="research-list">
-        <li id="pika-enact">
-          <strong><a href="https://pika.art/blog/pika-enact" target="_blank">Pika Enact</a></strong> (Nov 18)
-          <p>Research preview of live “directing on set” — move actors, give performance notes, and steer the camera while picture and sound generate in real time. Enterprise-only for now.</p>
+        <li id="flux-video-upscale-v2">
+          <strong><a href="https://docs.bfl.ml/release-notes" target="_blank" rel="noopener noreferrer">FLUX Video Upscale V2</a></strong> <span class="date-tag">Dec 22</span>
+          <p>Black Forest Labs' new upscaler can take a 480p clip to 4K in one pass, up to 5× in Creative mode (Precise mode goes up to 3×). It now handles clips up to 60 seconds, up from 20, and keeps the original frame rate up to 30 fps with the audio in sync. The price is the same as V1. Use Precise mode when a face, text, or archival footage has to stay faithful. Creative mode adds more detail, but it can change faces or lettering. You can try it in <a href="https://docs.bfl.ml/flux_tools/flux_video_upscale" target="_blank" rel="noopener noreferrer">FLUX Studio</a>.</p>
         </li>
-        <li id="ideogram-46">
-          <strong><a href="https://ideogram.ai/models/4.6/" target="_blank">Ideogram 4.6</a></strong> (Nov 19)
-          <p>Native 4K image generation and editing. Detail is generated at full size. Good for character stills and keyframes before animation.</p>
+        <li id="flux-3-1-video-discount-drops-from-50-to-25">
+          <strong><a href="https://docs.bfl.ml/release-notes" target="_blank" rel="noopener noreferrer">FLUX 3.1 Video discount drops from 50% to 25%</a></strong> <span class="date-tag">today, Dec 23</span>
+          <p>On Black Forest Labs' API, the launch discount of 50% off runs through Dec 23. From Dec 23 through Jan 6, 2027, it's 25% off instead. This only matters if you generate FLUX video through the API.</p>
         </li>
-        <li id="krea-video-swap">
-          <strong><a href="https://www.krea.ai/docs/changelog" target="_blank">Krea Video Swap & Drama Studio</a></strong> (Nov 20–21)
-          <p>Video Swap replaces person/face/outfit/object while keeping original motion and audio. Drama Studio now open with 12 new styles and accented voices for consistent characters.</p>
+        <li id="tencent-releases-hy-world-3">
+          <strong><a href="https://pandaily.com/tencent-hunyuan-hy-world-3-navigable-editable-3d-worlds" target="_blank" rel="noopener noreferrer">Tencent releases Hy World 3</a></strong> <span class="date-tag">Dec 22</span>
+          <p>It turns text, images, or a panorama into a 3D world you can look around in. Objects are separated from the background, so you can move something like a chair in Blender without rebuilding the room. The hosted page may be in Chinese, and Tencent hasn't released the code yet, so it's more something to watch than to use today. It could be handy later for planning a set or a camera path.</p>
         </li>
-        <li id="elevenlabs-black-friday">
-          <strong><a href="https://elevenlabs.io/black-friday-promo" target="_blank">ElevenLabs Black Friday</a></strong> (through Dec 1)
-          <p>Creator annual plan $99 first year (55% off). Ends Dec 1 8:59 PM Pacific. Free “Year of More” contest with $200K prizes.</p>
+        <li id="renderforest-ends-its-christmas-sale">
+          <strong><a href="https://headsup.bot/changes/renderforest-com" target="_blank" rel="noopener noreferrer">Renderforest ends its Christmas sale</a></strong> <span class="date-tag">Dec 23</span>
+          <p>Standard prices are back after a short sale that started Dec 21. Renderforest also added the Nano Banana 3 and GPT Image 2.6 image models, which can export transparent PNG and SVG files. That's useful for cut-out characters or title graphics you want to layer over footage.</p>
         </li>
-        <li id="flux-in-production">
-          <strong><a href="https://www.encodeclub.com/programmes/bfl-flux-in-production" target="_blank">FLUX: In Production</a></strong> Competition
-          <p>Black Forest Labs short-film competition. Prize pool >$25K ($10K top). Apply by Nov 30, submit by Dec 11. You keep rights.</p>
-        </li>
-        <li id="character-sheet-tip">
-          <strong>Practical Tip: Character Sheets Before Video</strong>
-          <p>Create a still showing front, side, back, and face close-up. Use it (plus location reference) when prompting video tools. Name which image is character vs place, then describe action + one camera move. Catch drift early by comparing new angles to the sheet.</p>
-          <div class="meta"><a href="https://learn.scenario.com/video/reference-to-video/article" target="_blank">Scenario walkthrough</a></div>
+        <li class="tip-item" id="tip-2026-12-23">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: upscale your best takes, not every take.</strong> <span class="date-tag">Brief of Dec 23</span>
+          <p>If you've been testing shots as cheap 480p drafts, pick only the takes that made the cut and upscale those. For a dialogue close-up, use Precise mode so the face doesn't drift. For a wide landscape or a stylized shot, Creative mode can add texture. Upscale before you color grade in your editor, so the grade is applied to the final resolution. <a href="https://docs.bfl.ml/flux_tools/flux_video_upscale" target="_blank" rel="noopener noreferrer">FLUX Video Upscale guide</a></p>
         </li>
       </ul>
+      <p class="brief-signoff">Have a great Wednesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-22">
+      <h2>Tuesday, December 22, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's what's new since yesterday: Luma launched an app store for creative tools, Runway updated the models on its paid plans and its developer API, and Kling's API discount on 4.5 Preview ended.</p>
+      <ul class="research-list">
+        <li id="luma-launches-luma-build">
+          <strong><a href="https://lumalabs.ai/news/introducing-luma-build" target="_blank" rel="noopener noreferrer">Luma launches Luma Build</a></strong> <span class="date-tag">Dec 21</span>
+          <p>Luma Build is an app store inside Luma where you can find, remix, build, and share small creative tools, and each app opens on your Luma canvas. If the tool you need doesn't exist, you describe it the way you'd brief a teammate, and Luma builds a first working version with no code. The first apps come from Luma's own studio, including Motion Studio and Blockout Buddy, which is for blocking out a 3D scene. Early access is rolling out in waves, starting with eligible paid plans, and building or running apps uses Luma credits.</p>
+        </li>
+        <li id="runway-updates-the-models-on-its-paid-plans">
+          <strong><a href="https://pricingsaas.com/news/article/runway-updated-the-models-included-on-its-paid-plans" target="_blank" rel="noopener noreferrer">Runway updates the models on its paid plans</a></strong> <span class="date-tag">Dec 21–22</span>
+          <p>Runway's pricing page now lists Kling 4.5 instead of Kling 4.0 on Standard, Pro, and Max, and Seedance 2.6 instead of Seedance 2.5 on Pro and Max. Plan prices didn't change. If you pay for Runway and a workflow depends on Kling 4.0 or Seedance 2.5, check the model picker in the app, because the older versions no longer appear in the listed lineup.</p>
+        </li>
+        <li id="runway-dev-adds-video-and-audio-references-to-muse-video-2">
+          <strong><a href="https://docs.dev.runwayml.com/changelog/" target="_blank" rel="noopener noreferrer">Runway Dev adds video and audio references to Muse Video 2</a></strong> <span class="date-tag">Dec 21</span>
+          <p>Through Runway's developer API, Meta's Muse Video 2 can now take up to 5 reference videos and up to 5 audio clips, along with image references. In the prompt, you name them <code>@Video1</code> or <code>@Audio1</code>. Meta says a reference video can supply a camera move, and a reference audio can keep a voice consistent across clips. The same day, Runway Dev added <a href="https://docs.dev.runwayml.com/changelog/" target="_blank" rel="noopener noreferrer">Tripo H3.5</a>, which makes a 3D model from text or up to 4 images for about $0.30 to $0.75 each. This is for developers, not the regular Runway app.</p>
+        </li>
+        <li id="kling-s-api-discount-on-4-5-preview-ended">
+          <strong><a href="https://rendercost.com/news/kling-4-5-preview-api-promo-ends-december-2026/" target="_blank" rel="noopener noreferrer">Kling's API discount on 4.5 Preview ended</a></strong> <span class="date-tag">by Dec 22</span>
+          <p>Kling's developer API is back to list prices. A 480p draft went from $0.049 to $0.066 per second, and 1080p went from $0.197 to $0.246 per second. This is API pricing, so it only matters if you make Kling videos through the API rather than the website.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-22">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: compare a new model against a shot you already like.</strong> <span class="date-tag">Brief of Dec 22</span>
+          <p>If you have access to Runway or another app that offers Kling 4.5, take one shot you're happy with and run the same prompt and the same reference image through the newer model. Keep the length and aspect ratio the same. Then compare three things: whether the character's face and clothes stay the same, whether the lighting comes from the same side, and whether the camera move matches. If the new take only wins on one of those, keep the old shot. Testing one shot this way tells you more than a demo reel, and it costs a fraction of redoing a scene.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Tuesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-21">
+      <h2>Monday, December 21, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's what's new from late last week and over the weekend: a new lip-sync model from ElevenLabs, newer video models arriving on Runway and Luma, and a pricing change at Artlist.</p>
+      <ul class="research-list">
+        <li id="elevenlabs-launches-eleven-lipsync">
+          <strong><a href="https://elevenlabs.io/blog/eleven-lipsync" target="_blank" rel="noopener noreferrer">ElevenLabs launches Eleven Lipsync</a></strong> <span class="date-tag">Dec 17</span>
+          <p>ElevenLabs' first lip-sync model takes a finished video and a new audio track, then redraws only the mouth and lower face of whoever is speaking so the lips match the new words. Listeners and reaction shots in the same frame stay as filmed. Paired with Eleven Dubbing v2.5, it lets you translate a short film, or swap in a rewritten line, without regenerating the shot. The replacement line has to be about the same length as the original. On the API it costs $3.30 per minute of video up to 1080p, or $4.95 in 4K, and it's also in the ElevenCreative app.</p>
+        </li>
+        <li id="runway-adds-seedance-2-6-and-2-6-flash">
+          <strong><a href="https://cameranotfound.com/news/runway-seedance-2-6-flash-4k" target="_blank" rel="noopener noreferrer">Runway adds Seedance 2.6 and 2.6 Flash</a></strong> <span class="date-tag">Dec 18</span>
+          <p>ByteDance's Seedance 2.6, announced last Wednesday, is now in Runway's app, API, and MCP. It makes 4 to 30 second clips with sound at 720p, 1080p, or 4K, starting at 32 credits per second. It's handy if you want 4K clips with sound without leaving Runway.</p>
+        </li>
+        <li id="higgsfield-launches-anime-studio">
+          <strong><a href="https://higgsfield.ai/creator-hub/changelog/2026-12" target="_blank" rel="noopener noreferrer">Higgsfield launches Anime Studio</a></strong> <span class="date-tag">Dec 19</span>
+          <p>It uses the same project workflow as Cinema Studio. You upload a script (PDF, TXT, or Fountain), build reusable cast, locations, and props up to 4K, and make 3 to 45 second scenes with sound at 480p or 1080p in 30+ styles. Even for live-action shorts, that cast, location, and prop setup is worth a look for stylized story tests.</p>
+        </li>
+        <li id="luma-dream-machine-adds-kling-4-5-preview-and-seedance-2-6">
+          <strong><a href="https://rendercost.com/news/luma-adds-kling-4-5-preview-seedance-2-6-and-4k-video-rates-december-2026/" target="_blank" rel="noopener noreferrer">Luma Dream Machine adds Kling 4.5 Preview and Seedance 2.6</a></strong> <span class="date-tag">Dec 19</span>
+          <p>Luma added prices for Kling 4.5 Preview at 22 credits per second at 480p, or 82 at 1080p with audio. Seedance 2.6 costs 82, 203, or 327 credits per second at 720p, 1080p, or 4K. The gap between 480p and 1080p makes it easy to test pacing cheaply before paying for final renders.</p>
+        </li>
+        <li id="artlist-cuts-its-annual-ai-plan-discount-from-40-to-30">
+          <strong><a href="https://pricingsaas.com/companies/artlist/diffs/2026W52" target="_blank" rel="noopener noreferrer">Artlist cuts its annual AI plan discount from 40% to 30%</a></strong> <span class="date-tag">Dec 18–20</span>
+          <p>After the holiday sale ended, annual-billed AI plans went up about 17–18%. Trackers list AI Starter at $13.99 a month billed annually (was $11.99), AI Core at $27.99 (was $23.99), and AI Pro at $69.99 (was $59.99). Monthly-billed prices didn't change. Since you use Artlist, this matters if a renewal or plan change is coming up.</p>
+        </li>
+        <li class="note-item" id="note-2026-12-21">
+          <strong>Note</strong> <span class="date-tag">Brief of Dec 21</span>
+          <p>I left out another ElevenLabs Flows timeline item, since that's the update from <a href="#brief-2026-12-07">Dec 7</a>.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-21">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: fix a dialogue line with lip sync instead of regenerating the shot.</strong> <span class="date-tag">Brief of Dec 21</span>
+          <p>When a shot nails the framing, lighting, and movement but a line lands flat, or you change a word in the edit, you don't have to spend credits redoing the whole clip. Record a clean replacement line in Logic Pro, or make a matching take in ElevenLabs, at about the same length. Then run just that clip and the new audio through <a href="https://elevenlabs.io/blog/eleven-lipsync" target="_blank" rel="noopener noreferrer">Eleven Lipsync</a>. Because it only changes the person speaking, a listener's reaction in a two-shot stays intact. Lay a quiet room-tone track under the cut in your editor so the swapped line blends into the scene.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Monday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-17">
+      <h2>Thursday, December 17, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Today has a big new video model from Meta, a Runway music tool, and a Kling sale that ends Sunday.</p>
+      <ul class="research-list">
+        <li id="meta-muse-video-2-and-muse-image-2">
+          <strong><a href="https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" target="_blank" rel="noopener noreferrer">Meta Muse Video 2 and Muse Image 2</a></strong> <span class="date-tag">Dec 16</span>
+          <p>Meta's new video model makes 4 to 30 second clips with sound at 720p, from text or from reference images, video, and audio. It keeps characters and style consistent with those references, and it can extend a clip or edit an existing one. In the Muse app, it can also turn one request into clips for several scenes and put them together for you. Through Meta's API it costs <a href="https://research.meta.ai/blog/muse-video2-and-image2" target="_blank" rel="noopener noreferrer">$0.08 per second</a>, and it's also rolling into Instagram, Edits, and WhatsApp. <a href="https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/" target="_blank" rel="noopener noreferrer">CineD</a> notes that many of the social posts hyping it are paid ads, so trust Meta's own figures over those.</p>
+        </li>
+        <li id="runway-ace-music-1-0">
+          <strong><a href="https://runway.com/changelog" target="_blank" rel="noopener noreferrer">Runway ACE Music 1.0</a></strong> <span class="date-tag">Dec 16</span>
+          <p>Runway now makes music in any style and exports it as MP3, WAV, or FLAC. One click turns a song into chord charts, sheet music, or MIDI, so you could bring a theme into Logic Pro and play or rework it yourself.</p>
+        </li>
+        <li id="kling-4-5-preview-is-open-worldwide-at-up-to-50-off">
+          <strong><a href="https://ai-oriens.com/en/news/kling-4-5-preview-global/" target="_blank" rel="noopener noreferrer">Kling 4.5 Preview is open worldwide, at up to 50% off</a></strong> <span class="date-tag">Dec 16</span>
+          <p>The 45-second model from <a href="#brief-2026-12-14">Monday's brief</a> is no longer early access only. Subscribers get up to 50% off through Dec 21 (Pacific time), starting at $0.014 per second. Kling hasn't said whether free accounts get it, so check your plan before counting on it.</p>
+        </li>
+        <li class="note-item" id="note-2026-12-17">
+          <strong>Note</strong> <span class="date-tag">Brief of Dec 17</span>
+          <p>I left out today's ElevenLabs Flows video-editor item because it's the same timeline update from <a href="#brief-2026-12-07">Dec 7</a>.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-17">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: ask for hard cuts on purpose.</strong> <span class="date-tag">Brief of Dec 17</span>
+          <p>Newer models like Muse Video 2, Kling 4.5, and the Flow agent can cut between shots inside one clip. Instead of describing a single scene, label each shot and give its camera move. For example: "3 separate shots with hard cuts. Shot 1: wide establishing shot, slow dolly in on a lighthouse at dusk. Shot 2: medium close-up, the keeper lights a lantern, handheld. Shot 3: extreme close-up of the flame, rack focus to the window." Keep the character's description the same in every shot, and if the tool takes a reference image, give it a storyboard frame or character sheet. Meta even turned a six-panel storyboard into six matching shots. CineD's <a href="https://www.cined.com/meta-muse-video-2-multi-shot-ai-video-with-sound-tops-text-to-video-rankings/" target="_blank" rel="noopener noreferrer">Muse Video 2 write-up</a> shows the storyboard-to-shots example.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Thursday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-16">
+      <h2>Wednesday, December 16, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Today's news is mostly about sound and story tools: a new Flow agent, new music and voice models, and a Seedance update.</p>
+      <ul class="research-list">
+        <li id="google-flow-agent-can-now-build-60-second-videos">
+          <strong><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/" target="_blank" rel="noopener noreferrer">Google Flow agent can now build 60-second videos</a></strong> <span class="date-tag">Dec 15</span>
+          <p>You chat with Flow's redesigned agent, and it plans a shot list, makes the clips, adds narration and music timed to the cuts, and lets you fix one shot without redoing the whole thing. For now it's early access only, for some Google AI Ultra subscribers on desktop web, with a wider rollout planned for early 2027. Planning is free during the preview, but the images and clips it makes still use your normal Flow credits. You can switch back to classic Flow in Settings anytime.</p>
+        </li>
+        <li id="lyria-4-in-google-flow-music">
+          <strong><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/" target="_blank" rel="noopener noreferrer">Lyria 4 in Google Flow Music</a></strong> <span class="date-tag">Dec 15</span>
+          <p>Google's new music model lets you hum a melody and turn it into instruments, upload a sound reference, and change one part (like just the drums) without starting over. That's handy for scoring a short film to fit its mood.</p>
+        </li>
+        <li id="elevenlabs-voice-design-v4">
+          <strong><a href="https://elevenlabs.io/blog/voice-design-v4" target="_blank" rel="noopener noreferrer">ElevenLabs Voice Design v4</a></strong> <span class="date-tag">today, Dec 16</span>
+          <p>You describe a voice in words, and v4 gets regional accents and details like gravel or a whisper more right than before. It also keeps the voice the same from line to line. You can remix a voice you already have, too: make it older or younger, or give it a new accent.</p>
+        </li>
+        <li id="seedance-2-6-announced">
+          <strong><a href="https://technode.com/2026/12/16/bytedance-launches-seedance-2-6-with-improved-video-editing-and-extension/" target="_blank" rel="noopener noreferrer">Seedance 2.6 announced</a></strong> <span class="date-tag">today, Dec 16</span>
+          <p>ByteDance's next video model comes in flagship and Flash versions. Compared with 2.5, it aims for steadier motion, better prompt following, and more consistent characters from shot to shot, and it improves reference-based generation, editing, and extending clips. It's supposed to roll out this week, with API access to follow, so expect it to show up on sites like Higgsfield and CapCut soon.</p>
+        </li>
+        <li id="mirelo-sfx-adds-sound-to-silent-clips">
+          <strong><a href="https://higgsfield.ai/creator-hub/changelog/2026-12" target="_blank" rel="noopener noreferrer">Mirelo SFX adds sound to silent clips</a></strong> <span class="date-tag">Dec 12 on Higgsfield; v2.1 reached Runway's API Dec 15</span>
+          <p>Upload a video and it adds matching sound effects, background sound, and optional music. You don't need a prompt, but naming a sound like "footsteps on gravel" steers it. It's a quick way to fill in sound on clips from models that don't make audio.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-16">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: give each character one designed voice and reuse it.</strong> <span class="date-tag">Brief of Dec 16</span>
+          <p>In ElevenLabs, go to Voices, then My Voices, then Add a new voice, then Voice Design. Write one detailed description per character: age, gender, accent, pace, mood, and texture. For example: "A weary man in his 60s, soft Santa Cruz California accent, slow and warm, slightly gravelly." You get three previews for the cost of one. Save the best one, and use that saved voice for every line that character speaks, so they sound the same in every scene. Keep the descriptions in a little cast sheet next to your character images. <a href="https://elevenlabs.io/docs/eleven-creative/voices/voice-design" target="_blank" rel="noopener noreferrer">ElevenLabs Voice Design guide</a></p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Wednesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-15">
+      <h2>Tuesday, December 15, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's what's new today: a long-video launch from PixVerse, a Runway editing tool, and a dubbing update from ElevenLabs.</p>
+      <ul class="research-list">
+        <li id="pixverse-v7">
+          <strong><a href="https://pixverse.ai/en/blog/pixverse-unveils-v7" target="_blank" rel="noopener noreferrer">PixVerse V7</a></strong> <span class="date-tag">Dec 15</span>
+          <p>PixVerse's new flagship model can make up to 60 seconds of video with sound in one go, at up to 2K, in up to 40 shots. The 60-second mode is still in beta. You can also put timestamps like [0.5s] in your prompt to say exactly when a cut, a line of dialogue, or a sound effect happens. That's more control than most video models give you, so you write the script and it doesn't just improvise.</p>
+        </li>
+        <li id="runway-swap">
+          <strong><a href="https://runway.com/product/agent/swap" target="_blank" rel="noopener noreferrer">Runway Swap</a></strong> <span class="date-tag">new since Dec 14, paid plans</span>
+          <p>You pick a character, object, or location in a clip you already have, give it a reference image, and Runway swaps it in. The motion, lighting, and camera moves stay the same, so you can recast a shot you like without making it again. Runway hasn't said what each swap costs, and the only results so far are its own demos (<a href="https://thegenerated.com/notes/runway-s-new-swap-recasts-the-people-products-20261215" target="_blank" rel="noopener noreferrer">The Generated's take</a>).</p>
+        </li>
+        <li id="eleven-dubbing-v2-5">
+          <strong><a href="https://elevenlabs.io/blog/eleven-dubbing-v2-5" target="_blank" rel="noopener noreferrer">Eleven Dubbing v2.5</a></strong> <span class="date-tag">Dec 15</span>
+          <p>ElevenLabs' new dubbing model translates a voice track into more than 90 languages and keeps the speaker's emotion and delivery. It can even dub singing. ElevenLabs says it makes 60% fewer word errors than the last version. If you ever want a Spanish or Japanese version of one of your shorts, this is the easy way to do it.</p>
+        </li>
+        <li id="reminder-free-happywan-videos-on-pika-through-dec-20" class="note-item">
+          <strong>Reminder: <a href="https://pika.art/model/happywan" target="_blank" rel="noopener noreferrer">free HappyWan videos on Pika, through Dec 20</a></strong> <span class="date-tag">Brief of Dec 15</span>
+          <p>If you pay for Pika, you can try Alibaba's 45-second HappyWan model for free at up to 720p: 1 video on Starter, 5 on Creator, or 10 a day on Fancy. The Free plan doesn't get any. It's a cheap way to test long takes before you spend credits.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-15">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: plan a minute of video as a timed shot list.</strong> <span class="date-tag">Brief of Dec 15</span>
+          <p>Long-take models like PixVerse V7, Kling 4.5, and HappyWan work best when you plan a minute like a tiny screenplay instead of writing one long description. PixVerse has a <a href="https://pixverse.ai/en/blog/how-to-make-a-60-second-ai-video-with-pixverse-v7" target="_blank" rel="noopener noreferrer">good walkthrough</a>. Here's how it boils down:</p>
+          <ol class="tip-steps">
+            <li>Write one sentence each for the beginning, the problem, and the ending.</li>
+            <li>Choose 2 or 3 "continuity anchors" that must not change, like a character's green hood, a satchel, or the main location. Describe them the same way every time.</li>
+            <li>Break the minute into about 8 shots of 7 to 8 seconds each. Give each shot one job, like "introduce the characters" or "show the obstacle." Write them with timestamps, for example "0–7 s: medium-wide, dolly back…".</li>
+            <li>Say what each reference image is for. For example: "use this image for lighting and setting only; the characters are described in text."</li>
+            <li>Pick one direction of travel (say, screen right to screen left) and keep it for the whole minute so the cuts feel natural.</li>
+          </ol>
+          <p>This works even if you build your film from short clips: the same shot list becomes your plan in the editor.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Tuesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-14">
+      <h2>Monday, December 14, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's what came out over the weekend. The big video release is Kling 4.5 Preview, which landed today.</p>
+      <ul class="research-list">
+        <li id="kling-4-5-preview">
+          <strong><a href="https://www.newswire.com/newsroom/en/sports-leisure-and-entertainment/kling-ai-launches-kling-4.5-preview-bringing-45-second-video-generation-1553326" target="_blank" rel="noopener noreferrer">Kling 4.5 Preview</a></strong> <span class="date-tag">today, Dec 14</span>
+          <p>Kling's new model makes clips from 3 to 45 seconds in one go, with better acting and dialogue in 18+ languages with lip sync. It also keeps tracking and orbit shots steadier. It adds a cheaper <strong>Draft Mode</strong>: you test ideas at 480p, then render only the takes you like at 1080p. It's for subscribers now, on the website.</p>
+        </li>
+        <li id="seedance-2-5-draft-mode-on-higgsfield">
+          <strong><a href="https://higgsfield.ai/creator-hub/changelog/2026-12" target="_blank" rel="noopener noreferrer">Seedance 2.5 Draft Mode on Higgsfield</a></strong> <span class="date-tag">Dec 11</span>
+          <p>Higgsfield now has a "480p Draft" option in Seedance 2.5's Quality menu, and you can upscale a draft you like to 1080p. Together with Kling's Draft Mode, it shows a clear trend: test cheap, then pay for the final shot.</p>
+        </li>
+        <li id="ideogram-plan-prices-went-up">
+          <strong><a href="https://buildstack.tier11.com/price-changes/ideogram-2026-12-08" target="_blank" rel="noopener noreferrer">Ideogram plan prices went up</a></strong> <span class="date-tag">spotted Dec 8</span>
+          <p>Yearly plans went up: Plus from $15 to $16 a month, Pro from $42 to $48, and Team from $20 to $24 per user. There's also a new Max plan at $99 a month on yearly billing, or $125 month to month. Monthly-billed prices didn't change, and each plan now comes with credits you can use on other models like Kling and Seedance.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-14">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: write a long clip as a numbered shot list.</strong> <span class="date-tag">Brief of Dec 14</span>
+          <p>Now that clips can run 30 to 45 seconds, one long description tends to blur together. Kling says 4.5 follows shot order and camera directions closely, so try it like this:</p>
+          <ol class="tip-steps">
+            <li>Wide shot: an old man walks into an empty diner at dawn, camera slowly pushes in.</li>
+            <li>Medium shot: he sits at the counter and looks at a faded photo.</li>
+            <li>Close-up: his eyes, then he says quietly, "You'd have loved this place."</li>
+            <li>Camera slowly orbits as the waitress pours coffee.</li>
+          </ol>
+          <p>Keep the same character description word for word in each line. Run it in Draft Mode first to check pacing, then render the best take at full quality.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Monday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-11">
+      <h2>Friday, December 11, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Happy Friday. Since yesterday there are a few practical updates, mostly for voice and for finishing your shots.</p>
+      <ul class="research-list">
+        <li id="elevenlabs-voice-changer-v2">
+          <strong><a href="https://elevenlabs.io/docs/overview/capabilities/voice-changer" target="_blank" rel="noopener noreferrer">ElevenLabs Voice Changer v2</a></strong> <span class="date-tag">Dec 10</span>
+          <p>You record a line yourself, then swap in a different voice while keeping your timing, pauses, and emphasis. The new version sounds closer to the voice you pick and keeps more of your performance. It can also change a sung take, and it adds controls for how much of your accent, melody, and rhythm carry over. Since you already use ElevenLabs, you can act a character's line yourself and give it that character's voice, which is often easier than describing the delivery in a prompt.</p>
+        </li>
+        <li id="topaz-december-release">
+          <strong><a href="https://community.topazlabs.com/t/december-release-topaz-for-web/106161" target="_blank" rel="noopener noreferrer">Topaz December release</a></strong> <span class="date-tag">Dec 10</span>
+          <p>Topaz, which sharpens and upscales video, released Starlight 2.7. It keeps the original depth of field and motion blur, and faces, skin, and fabric come out more natural, at the same price as the version it replaces. A second new model turns 8-bit footage, which is what many AI clips are, into 10-bit or 16-bit. That smooths the bands you sometimes see in skies and shadows after color grading. Topaz Web Video is now on phones too.</p>
+        </li>
+        <li id="stanislavsky-opens-up">
+          <strong><a href="https://deadline.com/2026/12/timur-bekmambetov-stanislavsky-ai-1237245376/" target="_blank" rel="noopener noreferrer">Stanislavsky opens up</a></strong> <span class="date-tag">Dec 9</span>
+          <p>Director Timur Bekmambetov (Searching, Wanted) opened his AI filmmaking platform after nine months of private beta. You upload a screenplay, and it breaks the script into scenes, characters, and locations, with a brief for each department, such as camera, casting, costume, and design. Finished projects export to Premiere, DaVinci Resolve, or Final Cut. Deadline says film professionals join by invite or by requesting access, so it's worth a look at how a script-first workflow is organized.</p>
+        </li>
+        <li id="higgsline-launches-today">
+          <strong><a href="https://higgsline-animation.higgsfield.app/" target="_blank" rel="noopener noreferrer">Higgsline launches today</a></strong> <span class="date-tag">Dec 11</span>
+          <p>As mentioned yesterday, Higgsfield's 2D animation app is due out today, and the app page is up. You draw the key frames, the AI draws the frames in between, and you can redraw any frame by hand. It's only worth trying if you want a hand-drawn look for a scene.</p>
+        </li>
+        <li id="flux-3-1-video-is-half-price-on-black-forest-labs-api">
+          <strong><a href="https://bfl.ai/pricing" target="_blank" rel="noopener noreferrer">FLUX 3.1 Video is half price on Black Forest Labs' API</a></strong> <span class="date-tag">through Dec 23</span>
+          <p>Both the Quality and Fast versions are 50% off until Dec 23, for text, image, and reference-to-video, up to 4K. This is the price for developers using the API directly. Apps like Higgsfield charge their own credits, so check there before counting on the discount.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-11">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: use cutaways to hide jumps between AI clips.</strong> <span class="date-tag">Brief of Dec 11</span>
+          <p>Two AI shots of the same character rarely match perfectly, and a hard cut between them shows every difference. Editors hide that with a cutaway, a short shot of something else in the scene:</p>
+          <ol class="tip-steps">
+            <li>Pick a detail your scene already has, like a hand on a doorknob, a clock, rain on a window, or the other character listening.</li>
+            <li>Make that shot separately, 1 to 3 seconds long, with the same lighting phrase and location reference as the scene.</li>
+            <li>Put it between the two clips that don't quite match. The viewer's eye resets, and the mismatch mostly disappears.</li>
+            <li>Keep the dialogue or room tone running underneath, the way the J-cut and room tone tips did, so the cut still sounds continuous.</li>
+          </ol>
+          <p><a href="https://www.studiobinder.com/blog/cutaway-shot/" target="_blank" rel="noopener noreferrer">StudioBinder's guide to cutaways</a> shows how films use them.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great weekend.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-10">
+      <h2>Thursday, December 10, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Two big releases came out yesterday: Midjourney V9 and a new video model from the FLUX team.</p>
+      <ul class="research-list">
+        <li id="midjourney-v9-is-out">
+          <strong><a href="https://opentools.ai/news/midjourney-v9-thinking-mode-4k-upscaler-gpu-cost-guide" target="_blank" rel="noopener noreferrer">Midjourney V9 is out</a></strong> <span class="date-tag">Dec 9</span>
+          <p>V9 is now everyone's default, on the website and in Discord. It follows prompts more closely, takes prompts up to 4x longer, and handles text in images better. It also has a new 4K upscaler and a <code>--thinking</code> mode for hard prompts. Keep in mind that HD images now use more of your monthly fast GPU time. If you have a look you like from V8.2, add <code>--v 8.2</code> to keep it for the rest of your film's stills.</p>
+        </li>
+        <li id="flux-3-1-video">
+          <strong><a href="https://bfl.ai/blog/flux-3-1-video" target="_blank" rel="noopener noreferrer">FLUX 3.1 Video</a></strong> <span class="date-tag">Dec 9</span>
+          <p>Black Forest Labs, which made FLUX 3.1 Image, now has a video model. You can give it up to 8 images, clips, and sound files at once, like your character, a location, and a motion to copy, and it makes a clip with sound that keeps the face and details the same. It's already on <a href="https://higgsfield.ai/creator-hub/changelog/2026-12" target="_blank" rel="noopener noreferrer">Higgsfield</a> at 5–20 seconds and up to 4K. Shots that use references cost more than text-only ones.</p>
+        </li>
+        <li id="ideogram-4-6-dev-free-to-download">
+          <strong><a href="https://ideogram.ai/models/4.6-dev/" target="_blank" rel="noopener noreferrer">Ideogram 4.6 Dev, free to download</a></strong> <span class="date-tag">Dec 9</span>
+          <p>Ideogram released a version of its editing model that you can run on your own computer. You change one thing per sentence ("make her coat cobalt blue") and the rest of the image stays the same. It needs a graphics card with about 24 GB of memory and is free for businesses earning under $1M a year, so it's more of a tinkering project than an everyday tool.</p>
+        </li>
+        <li id="premiere-s-ai-assistant-can-now-ask-after-effects-for-titles">
+          <strong><a href="https://community.adobe.com/announcements-532/now-in-beta-agentic-collaboration-in-premiere-between-premiere-and-after-effects-ai-assistants-1659191" target="_blank" rel="noopener noreferrer">Premiere's AI Assistant can now ask After Effects for titles</a></strong> <span class="date-tag">beta, Dec 4</span>
+          <p>In Premiere, you can ask the assistant for a title card, lower third, or end card. After Effects builds it as real, editable text and shapes, not a generated picture, and drops it into your timeline. You need both beta apps. It's a nice way to get polished opening titles for a short.</p>
+        </li>
+        <li id="higgsfield-prompt-battle">
+          <strong><a href="https://higgsfield.ai/creator-hub/changelog/2026-12" target="_blank" rel="noopener noreferrer">Higgsfield Prompt Battle</a></strong> <span class="date-tag">open until Dec 16 at noon Pacific</span>
+          <p>This contest has a $500,000 prize pool spread over 93 places, and the work is mostly writing a prompt. You write one prompt with at least one reference, two models each make a video from it, and voters pick between them. To enter, you also post the video on X and vote on 20 pairs. It's less effort than the hackathon, and good practice writing clear prompts.</p>
+        </li>
+        <li id="reminder-higgsline-launch-2026-12-10" class="note-item">
+          <strong>Reminder</strong> <span class="date-tag">Brief of Dec 10</span>
+          <p>Higgsfield's 2D animation tool Higgsline launches tomorrow, Dec 11.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-10">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: color-match your shots.</strong> <span class="date-tag">Brief of Dec 10</span>
+          <p>AI clips from different runs often come out a little warmer, cooler, or brighter than each other, so a scene looks pieced together. Here's the fix, using the free DaVinci Resolve:</p>
+          <ol class="tip-steps">
+            <li>Choose one "hero" shot for the scene, usually the wide shot, and get it looking how you want.</li>
+            <li>Go to the Color page. Select the other clips in that scene, then right-click the hero shot and choose "Shot Match to This Clip." That gives you a quick starting point.</li>
+            <li>Compare each clip side by side with the hero, and check one thing that should look the same in every shot, like a face or a wall.</li>
+            <li>Fix what's left with the color wheels, then play the scene straight through.</li>
+          </ol>
+          <p><a href="https://larryjordan.com/articles/how-to-color-match-clips-in-davinci-resolve-20/" target="_blank" rel="noopener noreferrer">Larry Jordan's guide</a> walks through the auto-matching tools step by step.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Thursday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-09">
+      <h2>Wednesday, December 9, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Today's big news is Google's new image model, which is already in two of your apps.</p>
+      <ul class="research-list">
+        <li id="nano-banana-3-in-google-flow">
+          <strong><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/" target="_blank" rel="noopener noreferrer">Nano Banana 3 in Google Flow</a></strong> <span class="date-tag">Dec 8</span>
+          <p>Flow has Google's new image model, plus a new image editor where you click any object to change just that object. It can also split a picture into layers: background, characters, and text. It takes up to 14 reference images to keep characters and styles matched across shots, and it can upscale to 8K. The editor and the new "Flow Tools" work on the web only, and Pro and Ultra plans get more of them.</p>
+        </li>
+        <li id="nano-banana-3-in-gemini">
+          <strong><a href="https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/" target="_blank" rel="noopener noreferrer">Nano Banana 3 in Gemini</a></strong> <span class="date-tag">Dec 8</span>
+          <p>The Gemini app has a new image area with a gallery and "custom styles." You give it a few reference images once, and every new picture uses that same look. That's a quick way to lock in your film's color and mood. Runway also added it for <a href="https://runway.com/changelog" target="_blank" rel="noopener noreferrer">paid plans</a>.</p>
+        </li>
+        <li id="kling-image-4-0-free-on-comfy-router">
+          <strong><a href="https://docs.comfy.org/catalog/models/kling/kling-image-4-0" target="_blank" rel="noopener noreferrer">Kling Image 4.0 free on Comfy Router</a></strong> <span class="date-tag">Dec 7–13</span>
+          <p>Kling's 8K image model is <a href="https://www.bytewoops.com/en/stories/kling-ai-more-room-to-experiment-zero-generation-costs-for-now" target="_blank" rel="noopener noreferrer">free to use "for now"</a> through Comfy Router, from a shared pool that runs out. <a href="https://mozhenzhen.com/news/kling-image-4-comfy-router-free-20261209" target="_blank" rel="noopener noreferrer">Reports say</a> it's free through Dec 13, then half off through Dec 31. It works through an API key and a little code, not a simple app. With your coding background, it's a cheap way to make high-resolution keyframes.</p>
+        </li>
+        <li id="synthesia-s-free-ai-video-detector">
+          <strong><a href="https://www.synthesia.io/post/synthesia-free-ai-video-detector" target="_blank" rel="noopener noreferrer">Synthesia's free AI video detector</a></strong> <span class="date-tag">Dec 9</span>
+          <p>Anyone can upload a video and check for Synthesia's hidden watermark and "Content Credentials" label. It only finds Synthesia videos. Still, it shows where things are going: AI video will carry labels, and laws in California and the EU now require them. If you do client work later, expect people to ask how a video was made.</p>
+        </li>
+        <li id="leonardo-ai-mcp">
+          <strong><a href="https://leonardo.ai/leonardo-mcp" target="_blank" rel="noopener noreferrer">Leonardo.Ai MCP</a></strong> <span class="date-tag">Dec 3, not covered before</span>
+          <p>You can connect Leonardo to AI assistants like Claude or ChatGPT and ask for images, video, or voiceover right in the chat. Anything you make uses your Leonardo tokens and is saved to your Leonardo account. It's a glimpse of chat assistants running your creative apps for you.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-09">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: build a "set plate" for your scene.</strong> <span class="date-tag">Brief of Dec 9</span>
+          <p>Making a whole new picture for every shot lets the room slowly change. Instead, make the empty set once and reuse it:</p>
+          <ol class="tip-steps">
+            <li>In Flow, make one wide shot of your location with a character in it, using Nano Banana 3.</li>
+            <li>Use layer extraction to separate the character from the background. Nano Banana 3 fills in what was behind them, so you get an empty room.</li>
+            <li>Download that background and use it as a reference image in every shot in that location. Add your character's reference image for each pose or angle.</li>
+            <li>Turn your best stills into video using them as start frames.</li>
+          </ol>
+          <p>The room, the furniture, and the lighting stay the same from shot to shot, and that consistency is what makes a scene feel real. <a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-nano-banana-3/" target="_blank" rel="noopener noreferrer">Google's Flow post</a> lists the new layer and editing tools.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Wednesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-08">
+      <h2>Tuesday, December 8, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! One big video model came out this week, plus a contest that closes soon.</p>
+      <ul class="research-list">
+        <li id="alibaba-happywan">
+          <strong><a href="https://www.alibabacloud.com/blog/alibabas-new-video-model-can-generate-up-to-50%25-longer-outputs_603855" target="_blank" rel="noopener noreferrer">Alibaba HappyWan</a></strong> <span class="date-tag">Dec 7–8</span>
+          <p>It's a new video model that makes clips up to 45 seconds long in one go, with sound and dialogue. You can give it up to 70 reference images, videos, or audio files to keep characters, costumes, and sets the same across a multi-shot scene. That means fewer short clips to stitch together, and fewer chances for your character's face to change between them. You can already use it on <a href="https://higgsfield.ai/blog/happy-wan-on-higgsfield" target="_blank" rel="noopener noreferrer">Higgsfield</a>, Runway, and CapCut. <a href="https://pika.art/model/happywan" target="_blank" rel="noopener noreferrer">Pika</a> also gives paid plans a few free HappyWan videos a day for a limited time.</p>
+        </li>
+        <li id="higgsfield-run-time-hackathon">
+          <strong><a href="https://kineograph.us/higgsfield-runtime-hackathon/" target="_blank" rel="noopener noreferrer">Higgsfield RUN:TIME Hackathon</a></strong> <span class="date-tag">closes Wed Dec 9, 3:59 AM Pacific</span>
+          <p>It's a free 48-hour contest with a $500,000 prize pool: make a 45 to 90-second film on Higgsfield, horizontal or square, with something green clearly on screen. Winners are picked on quality, not likes. That makes it a stretch for today, but even a simple entry is good practice working to a deadline, and contests like this are where AI filmmakers get noticed. If you try it, check the official rules on Higgsfield's contest page first.</p>
+        </li>
+        <li id="adobe-firefly-music-for-video">
+          <strong><a href="https://research.adobe.com/news/generate-music-brings-custom-ai-soundtracks-to-premiere-and-firefly/" target="_blank" rel="noopener noreferrer">Adobe Firefly: Music for Video</a></strong> <span class="date-tag">Dec 7</span>
+          <p>There are two new free-to-try Firefly Quick Actions. One makes a soundtrack that fits the mood, pace, and length of a video you upload. The other makes music from a text description. Adobe says the tracks are licensed for use anywhere, so it's a handy second option next to Artlist for scoring a rough cut.</p>
+        </li>
+        <li id="descript-december-update">
+          <strong><a href="https://descript.canny.io/changelog/release-roundupdecember-7-2026" target="_blank" rel="noopener noreferrer">Descript December update</a></strong> <span class="date-tag">Dec 7</span>
+          <p>You can highlight a line of your script and Descript turns it into animated on-screen text. You can also pair any AI voice with any avatar. It's useful for title cards and captions if you edit in Descript.</p>
+        </li>
+        <li id="vidu-s3-open-source">
+          <strong><a href="https://github.com/shengshu-ai/vidu-s3" target="_blank" rel="noopener noreferrer">Vidu S3, open source</a></strong> <span class="date-tag">Dec 7</span>
+          <p>ShengShu released free models for real-time character animation and video editing. You need a powerful graphics card and some comfort with code to run them, so this is more for tinkering than everyday use. It does show free tools catching up with paid ones.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-08">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: add room tone under your dialogue.</strong> <span class="date-tag">Brief of Dec 8</span>
+          <p>AI clips often have dead silence or a different background hiss in each shot, so the cuts sound choppy even when the picture flows. Professionals fix this with "room tone," the quiet sound a space makes on its own:</p>
+          <ol class="tip-steps">
+            <li>In <a href="https://elevenlabs.io/sound-effects" target="_blank" rel="noopener noreferrer">ElevenLabs Sound Effects</a>, make 30 seconds or more of the room's sound, for example: "quiet kitchen room tone, faint refrigerator hum, distant traffic."</li>
+            <li>Put it on its own track under the whole scene, so it plays straight through your cuts.</li>
+            <li>Turn down or mute any background noise the AI clips came with, so only your one steady layer is left.</li>
+            <li>Play the scene back with your eyes closed. If the cuts no longer "pop," you're done.</li>
+          </ol>
+          <p><a href="https://www.studiobinder.com/blog/what-is-room-tone/" target="_blank" rel="noopener noreferrer">StudioBinder's room tone guide</a> explains why it matters so much.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Tuesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-07">
+      <h2>Monday, December 7, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's what came out over the weekend.</p>
+      <ul class="research-list">
+        <li id="elevenlabs-audio-effects">
+          <strong><a href="https://elevenlabs.io/blog/introducing-audio-effects" target="_blank" rel="noopener noreferrer">ElevenLabs Audio Effects</a></strong> <span class="date-tag">today, Dec 7</span>
+          <p>You can now put a voice in a place while you generate it. Choose a phone or old-radio filter, background noise like rain or traffic, a room size from a closet to a cathedral, and how far the speaker is from the mic. For your films, this means a voicemail, an intercom, or someone calling from across the room can sound real without a separate audio editor.</p>
+        </li>
+        <li id="elevenlabs-flows-gets-a-video-timeline">
+          <strong><a href="https://elevenlabs.io/blog/whats-new-in-flows" target="_blank" rel="noopener noreferrer">ElevenLabs Flows gets a video timeline</a></strong> <span class="date-tag">Dec 7</span>
+          <p>Flows now has a multi-track editor right on the canvas, and an agent that can put together a rough cut for you. There's also a Voice Design node that makes a voice from a text description or a picture of your character, then keeps that voice the same in every scene. Since you already use ElevenLabs, it's worth trying for a first assembly before you do the fine edit elsewhere.</p>
+        </li>
+        <li id="higgsfield-arena">
+          <strong><a href="https://higgsfield.ai/arena" target="_blank" rel="noopener noreferrer">Higgsfield Arena</a></strong> <span class="date-tag">Dec 5</span>
+          <p>It's a public leaderboard where a panel of creative professionals compares AI video models side by side without seeing their names. Besides an overall rank, it scores Camera Work, Acting, and Lighting &amp; Look separately. That helps you choose a model for each kind of shot, but keep in mind that Higgsfield sells many of the models it ranks.</p>
+        </li>
+        <li id="veed-fabric-h3">
+          <strong><a href="https://www.veed.io/newsroom/fabric-h3-is-now-live-veed-api" target="_blank" rel="noopener noreferrer">VEED Fabric H3</a></strong> <span class="date-tag">Dec 1</span>
+          <p>It's a new talking-avatar model. You give it a picture and an audio file, then use a text prompt to direct the emotion, gestures, and camera move (push-in, pull-back, handheld sway). It's only available through VEED's developer API for now, at $0.125 per second, up to 14 seconds at 768p. It's a sign that lip sync is moving past still "talking heads" to directed performances.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-07">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: shot/reverse shot for a two-person scene.</strong> <span class="date-tag">Brief of Dec 7</span>
+          <p><a href="#brief-2026-12-01">Last week's tip</a> made each speaker's lines separately. This makes those shots cut together like a real film conversation:</p>
+          <ol class="tip-steps">
+            <li>Choose the screen sides and keep them: Character A is always on the left looking right, and B is always on the right looking left. Put those exact words in every prompt, because the AI doesn't remember the last shot.</li>
+            <li>First make a wide "master" shot of both characters, to set the room, the lighting, and one or two background details (a lamp, a window).</li>
+            <li>Make each close-up with one character's reference image, looking "just off camera right" (or left), at eye level. Mention the same background details.</li>
+            <li>Watch the cut with the sound off. If the eyelines line up and the room looks the same, add the dialogue.</li>
+          </ol>
+          <p><a href="https://mito.ai/blog/shot-reverse-shot-ai-video/" target="_blank" rel="noopener noreferrer">This guide from MITO</a> goes deeper on keeping the room from changing between shots.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Monday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-04">
+      <h2>Friday, December 4, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Happy Friday. Here's what's new.</p>
+      <ul class="research-list">
+        <li id="flux-3-1-image">
+          <strong><a href="https://bfl.ai/blog/flux-3-1" target="_blank" rel="noopener noreferrer">FLUX 3.1 Image</a></strong> <span class="date-tag">Dec 3</span>
+          <p>Black Forest Labs released a new image model that makes and edits images in about 3 seconds, up to 4K. Its best new feature is mask editing: you brush over one part of an image, like a jacket or a prop, and describe the change, and everything else stays the same. That's very useful when you need to fix one detail in a character's reference image without losing their face. It's in BFL's Image Studio, and through the API it costs about 1.5¢ per image (fast mode) or 3¢ (quality mode).</p>
+        </li>
+        <li id="midjourney-v9-is-close">
+          <strong><a href="https://geekycuriosity.substack.com/p/creativity-ai-104-midjourney-v9-is" target="_blank" rel="noopener noreferrer">Midjourney V9 is close</a></strong> <span class="date-tag">Dec 2–4</span>
+          <p>At Tuesday's office hours, Midjourney said V9 could come out next week, with better prompt following, better text in images, and a new 4K upscaler. The first community rating round is now open at <a href="https://midjourney.com/rank-v9" target="_blank" rel="noopener noreferrer">midjourney.com/rank-v9</a>, where you pick the better of two images. Midjourney says those test images are deliberately plain and don't show what V9 will look like.</p>
+        </li>
+        <li id="higgsfield-higgsline">
+          <strong><a href="https://www.awn.com/news/higgsfields-higgsline-lets-2d-animators-redraw-every-ai-between" target="_blank" rel="noopener noreferrer">Higgsfield Higgsline</a></strong> <span class="date-tag">unveiled Dec 2, launches Dec 11</span>
+          <p>It's a 2D animation app: you draw the key frames, the AI draws the frames in between, and you can redraw any frame by hand. The team made a 9-minute short with it in three weeks. It's worth a look if you ever want a hand-drawn style instead of photo-real.</p>
+        </li>
+        <li id="elevenlabs-image-and-video-api">
+          <strong><a href="https://elevenlabs.io/blog/image-video-api" target="_blank" rel="noopener noreferrer">ElevenLabs Image &amp; Video API</a></strong> <span class="date-tag">Dec 4</span>
+          <p>You can now run a whole Flow from code with one call. A Flow can do the image, the video clip, the voiceover, the music, the sound effects, and the lip sync, and it returns a finished video. It's mainly for developers, but building repeatable pipelines like this for businesses is the kind of paid AI work your CS background suits.</p>
+        </li>
+        <li id="higgsfield-isekai">
+          <strong><a href="https://sirumors.com/n/s-e3079fb9706c/" target="_blank" rel="noopener noreferrer">Higgsfield Isekai</a></strong> <span class="date-tag">Dec 3</span>
+          <p>This new free tool turns photos of people or pets into cartoon or anime-style story scenes that still look like them. It's a fun, no-cost holiday-gift experiment, and good practice at keeping a likeness consistent.</p>
+        </li>
+        <li id="reminder-flow-veo-retirement-2026-12-04" class="note-item">
+          <strong>Last reminder</strong> <span class="date-tag">Brief of Dec 4</span>
+          <p>Flow drops Veo 3.1 Fast and Quality <a href="https://support.google.com/flow/answer/16352836?hl=en" target="_blank" rel="noopener noreferrer">tomorrow, Saturday Dec 5</a>. Today is your last chance for shots from those models.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-04">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: keep the light coming from the same side.</strong> <span class="date-tag">Brief of Dec 4</span>
+          <p>Viewers notice when light jumps around between shots, even if they can't say why, and AI clips do this a lot. Pick one main light source for each scene and name it in every prompt:</p>
+          <ol class="tip-steps">
+            <li>Choose the source and side, for example: "warm lamplight from screen-left, soft shadows falling to the right."</li>
+            <li>Paste that same phrase into every shot in the scene, both wide shots and close-ups.</li>
+            <li>Give the light a reason to be there (a window, a lamp, a fire) so it feels natural. Filmmakers call this "motivated lighting."</li>
+            <li>If a clip comes out lit from the wrong side, flipping it in your editor can fix it, but check the 180-degree rule from <a href="#brief-2026-12-03">yesterday's tip</a> first.</li>
+          </ol>
+          <p><a href="https://www.studiobinder.com/blog/what-is-motivated-lighting/" target="_blank" rel="noopener noreferrer">StudioBinder's guide to motivated lighting</a> shows how real films do it.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great weekend.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-03">
+      <h2>Thursday, December 3, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! It's a lighter news day. Runway, Kling, Luma, Midjourney, and Grok Imagine had no major new releases in the last two days, so here are five practical updates.</p>
+      <ul class="research-list">
+        <li id="suno-remix-the-holiday-classics">
+          <strong><a href="https://suno.com/release-notes/remix-holiday-classics" target="_blank" rel="noopener noreferrer">Suno: Remix the Holiday Classics</a></strong> <span class="date-tag">Dec 2</span>
+          <p>You can now remix more than 40 public-domain holiday songs, like "Silent Night" and "Jingle Bells." You can change the genre, rewrite the lyrics, set the mood, or mash two songs together, on every plan. It's a quick way to get a familiar-sounding score for a holiday short. Check your plan's usage rights before you post anything commercial.</p>
+        </li>
+        <li id="heygen-avatar-6-fast-mode">
+          <strong><a href="https://heygen.noticeable.news/publications/fast-mode-is-now-available-for-avatar-6" target="_blank" rel="noopener noreferrer">HeyGen Avatar 6 Fast Mode</a></strong> <span class="date-tag">Dec 2</span>
+          <p>A new option makes Avatar 6 talking-head videos up to 2.5x faster at the same quality, but it costs twice the credits. The speed matters most for client-style work like training or product clips, which is a big share of paid AI video jobs.</p>
+        </li>
+        <li id="gemini-4-live">
+          <strong><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener noreferrer">Gemini 4 Live</a></strong> <span class="date-tag">Dec 2</span>
+          <p>Google's new real-time voice model is rolling out in Gemini Live, and Google says it answers over 3x faster. Google AI Studio also gets 2,000+ preset voices, which makes it an easy place to try out character voices before you record final dialogue in ElevenLabs.</p>
+        </li>
+        <li id="camtasia-pro-generative-screencast">
+          <strong><a href="https://www.globenewswire.com/news-release/2026/12/02/3413964/0/en/camtasia-pro-launches-generative-screencast-for-instructional-video-creation-without-recording-or-editing.html" target="_blank" rel="noopener noreferrer">Camtasia Pro generative screencast</a></strong> <span class="date-tag">Dec 2</span>
+          <p>Camtasia can now turn a set of screenshots into a narrated how-to video, with cursor moves and on-screen focus added for you. It isn't a filmmaking tool, but training video is a real job market, and a former CS teacher who knows AI video is a good fit for it.</p>
+        </li>
+        <li id="google-photos-video-maker">
+          <strong><a href="https://blog.google/products-and-platforms/products/photos/google-photos-video-maker/" target="_blank" rel="noopener noreferrer">Google Photos video maker</a></strong> <span class="date-tag">Dec 1</span>
+          <p>You describe the video you want, and Google Photos finds the clips and times the cuts to the beat of your song. If you change the song, the cuts re-time themselves. Try it on your exported AI shots for a quick teaser before you do a careful edit.</p>
+        </li>
+        <li id="reminder-flow-veo-retirement-2026-12-03" class="note-item">
+          <strong>Reminder</strong> <span class="date-tag">Brief of Dec 3</span>
+          <p>Flow's Veo 3.1 Fast and Quality models go away this Saturday, Dec 5. I called that Friday yesterday; Dec 5 is Saturday.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-03">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: keep dialogue scenes on one side of "the line."</strong> <span class="date-tag">Brief of Dec 3</span>
+          <p>When two characters talk, picture a line running between them and keep every shot on the same side of it. That way one character always faces screen-right and the other screen-left, and viewers never lose track of who is where. AI generators often flip this between clips, so write it into each prompt:</p>
+          <ol class="tip-steps">
+            <li>Shot A: "Over-the-shoulder from behind Mara's left shoulder, Jonah faces camera-left."</li>
+            <li>Reverse shot: "From behind Jonah's right shoulder, Mara faces camera-right."</li>
+            <li>Use the same reference images for both shots.</li>
+            <li>If a clip comes out flipped, mirror it in your editor, or cut to a close-up of an object first to reset the line.</li>
+          </ol>
+          <p>Breaking the rule on purpose can work too, when a scene suddenly turns tense. <a href="https://www.studiobinder.com/blog/what-is-the-180-degree-rule/" target="_blank" rel="noopener noreferrer">StudioBinder's guide to the 180-degree rule</a> explains it with clips from <em>Heat</em> and <em>25th Hour</em>.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Thursday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-02">
+      <h2>Wednesday, December 2, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! It's a lighter news day, so this one's short.</p>
+      <ul class="research-list">
+        <li id="seed-audio-1-5-from-bytedance">
+          <strong><a href="https://seed.bytedance.com/en/blog/introducing-seed-audio-1-5-audio-creation-for-professional-production" target="_blank" rel="noopener noreferrer">Seed Audio 1.5 from ByteDance</a></strong> <span class="date-tag">Nov 30</span>
+          <p>This new audio model can watch your video clip and make a matching soundtrack: dialogue, sound effects, ambience, and music, up to 6 minutes long. It can also give you each of those as a separate track for mixing, and dub speech into 30+ languages. It's already on Dreamina, <a href="https://sirumors.com/n/s-6fdb327dae3e/" target="_blank" rel="noopener noreferrer">Runway</a>, and <a href="https://www.higgsfield.company/whats-new" target="_blank" rel="noopener noreferrer">Higgsfield</a>. It's worth watching as a possible all-in-one sound tool next to ElevenLabs.</p>
+        </li>
+        <li id="kling-s-dolby-vision-a-correction">
+          <strong><a href="https://thehype.news/kling-dolby-vision/" target="_blank" rel="noopener noreferrer">Kling's Dolby Vision, a correction</a></strong> <span class="date-tag">Dec 1</span>
+          <p>I said yesterday that you could add Dolby Vision to a finished video with one click. Kling's release note actually says you pick it <strong>before</strong> you generate, in Kling 4.0 at 4K, using Omni Reference or Keyframes mode, on the website only. For now it's only for the Premier (normally $181.99/month), Ultra+, and Team plans, so it probably doesn't matter for you yet.</p>
+        </li>
+        <li id="elevenlabs-retires-gpt-image-1-5">
+          <strong><a href="https://elevenlabs.io/docs/changelog" target="_blank" rel="noopener noreferrer">ElevenLabs retires GPT Image 1.5</a></strong> <span class="date-tag">Dec 1</span>
+          <p>ElevenLabs removed OpenAI's GPT Image 1.5 from its Image &amp; Video tool. Any saved Flows that used it now run on GPT Image 2.5 Sunburst instead. Two defaults changed: quality is now high and the shape is now 16:9 widescreen. If you made images there, check your settings before your next batch so your shots still match.</p>
+        </li>
+        <li id="reminder-flow-veo-retirement-2026-12-02" class="note-item">
+          <strong>Reminder</strong> <span class="date-tag">Brief of Dec 2</span>
+          <p>Google Flow drops Veo 3.1 Fast and Quality this Friday, Dec 5. Finish any shots you still want from those models before then.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-02">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: J-cuts and L-cuts.</strong> <span class="date-tag">Brief of Dec 2</span>
+          <p>This simple editing trick makes AI clips feel like real film. AI shots often feel choppy because the picture and sound change at the same moment. Here's the fix:</p>
+          <ol class="tip-steps">
+            <li>In your editor, unlink the audio from the video on two clips that sit next to each other.</li>
+            <li><strong>J-cut:</strong> drag the next shot's audio a second or two earlier, so you hear the rain or a voice before you see that scene.</li>
+            <li><strong>L-cut:</strong> let the last shot's sound keep going into the next shot. For example, a character's line keeps playing over a reaction shot.</li>
+            <li>Add a short audio fade where the sounds overlap.</li>
+          </ol>
+          <p>This also covers small mismatches between AI clips, because the sound carries the viewer across the cut. Adobe has a <a href="https://www.adobe.com/creativecloud/video/post-production/cuts-in-film/l-and-j-cut.html" target="_blank" rel="noopener noreferrer">clear explainer</a> with examples.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Wednesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-12-01">
+      <h2>Tuesday, December 1, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's what's new for your short films.</p>
+      <ul class="research-list">
+        <li id="kling-adds-dolby-vision-hdr">
+          <strong><a href="https://www.media-outreach.com/news/united-states/2026/12/01/505605/kling-ai-integrates-dolby-vision-for-ai-video-creation/" target="_blank" rel="noopener noreferrer">Kling adds Dolby Vision HDR</a></strong> <span class="date-tag">Dec 1</span>
+          <p>You can now turn on Dolby Vision for a finished Kling video with one click. Kling says this gives brighter highlights, deeper blacks, and richer color, and that it's the first AI video tool to offer it. You'll only see the difference on a screen or platform that supports Dolby Vision, so compare it with the normal version before you use it in a final cut.</p>
+        </li>
+        <li id="capcut-now-works-inside-chatgpt">
+          <strong><a href="https://www.scmp.com/tech/article/3376451/bytedances-capcut-lands-chatgpt-chinese-ai-firms-press-advantage-video" target="_blank" rel="noopener noreferrer">CapCut now works inside ChatGPT</a></strong> <span class="date-tag">Nov 30</span>
+          <p>You can upload clips in a ChatGPT chat, describe the edit you want, and get back a rough cut you can keep editing in CapCut. It's aimed mainly at ads and social videos, but it's an easy way to try a quick first assembly of your clips. CapCut's <a href="https://www.capcut.com/resource/how-to-use-capcut-in-chatgpt" target="_blank" rel="noopener noreferrer">setup guide</a> shows how to connect it. Installing from the plugin list is US-only for now.</p>
+        </li>
+        <li id="reminder-flow-veo-retirement-2026-12-01" class="note-item">
+          <strong>Reminder</strong> <span class="date-tag">Brief of Dec 1</span>
+          <p>Google Flow retires Veo 3.1 Fast and Quality on Dec 5, so finish any shots you want from those models this week.</p>
+        </li>
+        <li class="note-item" id="note-2026-12-01">
+          <strong>Recap</strong> <span class="date-tag">Brief of Dec 1</span>
+          <p>MAGI-2 and Midjourney Niji 8, both from Nov 24, were in <a href="#brief-2026-11-25">Wednesday's brief</a> if you want a recap. MAGI-2 is also now on <a href="https://higgsfield.ai/announcing-magi-2" target="_blank" rel="noopener noreferrer">Higgsfield</a> at 2.5 credits per second.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-12-01">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: a lip-synced dialogue shot.</strong> <span class="date-tag">Brief of Dec 1</span>
+          <p>You already have ElevenLabs, and pairing it with Kling AI Avatar is a reliable way to make a character say your exact line. <a href="https://sceneos.io/kb/lip-sync-dialogue-kling/" target="_blank" rel="noopener noreferrer">This step-by-step guide</a> walks through it:</p>
+          <ol class="tip-steps">
+            <li>Make one line in ElevenLabs with a single voice and no music, then trim any silence at the start. Leftover silence makes the lips look out of sync.</li>
+            <li>Make a portrait of your character: facing the camera, face well lit, mouth closed, eyes open. Make sure you're happy with this image first, because it sets the quality of the whole shot.</li>
+            <li>Upload the image and the audio to Kling AI Avatar. Kling's regular Lip Sync works on a video you already have, while Avatar makes a still image speak.</li>
+            <li>Keep the prompt about motion only, for example "subtle head movement, natural blinking." Don't describe the character again.</li>
+            <li>For a two-person scene, make each speaker's lines separately and cut them together in your editor.</li>
+          </ol>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Tuesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-11-30">
+      <h2>Monday, November 30, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! The weekend was quiet for real releases, so this one's short. A few Cyber Monday deals end soon, though.</p>
+      <ul class="research-list">
+        <li id="cyber-monday-deals-last-call">
+          <strong><a href="https://fourthfeed.com/deals/black-friday" target="_blank" rel="noopener noreferrer">Cyber Monday deals, last call</a></strong> <span class="date-tag">Brief of Nov 30</span>
+          <p>This roundup checks each company's own pricing page. Runway has 30% off the first year of its yearly plans through Dec 1 (Pacific). Pika has up to 60% off yearly plans through Dec 2. Kling has 50% off the first year of a yearly plan. Higgsfield's sale (up to 75% off yearly) ends at 4 PM Pacific today. Only lock in a year of a tool you already use and like.</p>
+        </li>
+        <li id="wizstar-r1">
+          <strong><a href="https://cameranotfound.com/news/wizstar-r1-reference-to-video-model" target="_blank" rel="noopener noreferrer">Wizstar R1</a></strong> <span class="date-tag">Nov 28</span>
+          <p>Wizstar is a site that resells video models like Kling, Veo, and Seedance, and it just released a model of its own. You give it 1 to 9 reference images (your character, a location, a style) plus a prompt, and it makes a 5- to 15-second 720p clip with sound. Paying members can use it without spending credits during the launch offer. It's a cheap way to test whether your reference images keep a character consistent.</p>
+        </li>
+        <li id="scarlet-a-free-open-source-ai-video-editor">
+          <strong><a href="https://icreat.ai/ai-news/daily/2026-11-30" target="_blank" rel="noopener noreferrer">Scarlet, a free open-source AI video editor</a></strong> <span class="date-tag">Nov 30</span>
+          <p>Scarlet now runs on Mac and Windows. You tell an AI assistant what to cut, and it handles routine jobs like removing dead air and retakes and adding captions. It's mainly for talking videos, not cinematic cuts. Still, it's worth knowing about if you ever record narration or a behind-the-scenes video.</p>
+        </li>
+        <li id="tiktok-s-ad-tool-gets-seedance-2-5">
+          <strong><a href="https://infotrends.nl/blog/tiktok-ai-video-advertenties-dreamina-seedance-2-5" target="_blank" rel="noopener noreferrer">TikTok's ad tool gets Seedance 2.5</a></strong> <span class="date-tag">Nov 29, Dutch article</span>
+          <p>TikTok's Symphony ad tool now makes AI video ads up to 30 seconds long (up from 15), using up to 50 reference images, clips, and sounds. So far it's only open to some paying advertisers. It's a sign that longer single takes with consistent characters are becoming normal.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-11-30">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: control the camera move with a first and last frame.</strong> <span class="date-tag">Brief of Nov 30</span>
+          <p>Most tools let you upload both a first frame and a last frame, and the model makes the motion between them. That includes Google's Omni model in Flow and in <a href="https://help.artlist.io/hc/en-us/articles/40501747116061-Gemini-Omni-1-2-Flash" target="_blank" rel="noopener noreferrer">Artlist</a>. It's one of the most reliable ways to get the exact shot you planned.</p>
+          <ol class="tip-steps">
+            <li>Make your first frame, for example a wide shot of your character at the end of a hallway.</li>
+            <li>Make the last frame from that image using the same character and lighting words, but with the camera moved, for example a close-up of her face at the door.</li>
+            <li>Upload both, and keep the prompt about the motion only: "slow push-in down the hallway, steady camera, she walks toward the door."</li>
+            <li>If the move looks rushed, make the two frames closer together, or make the clip longer.</li>
+          </ol>
+          <p>You get a smooth dolly-in or push-in without fighting the prompt.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Monday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-11-27">
+      <h2>Friday, November 27, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Black Friday is a quiet day for real news, so this one's short.</p>
+      <ul class="research-list">
+        <li id="higgsfield-s-black-friday-sale-ends-at-4-pm-pacific-today">
+          <strong><a href="https://higgsfield.ai/pricing" target="_blank" rel="noopener noreferrer">Higgsfield's Black Friday sale ends at 4 PM Pacific today</a></strong> <span class="date-tag">Brief of Nov 27</span>
+          <p>Plus (1,200 credits a month) is $30/month on a yearly plan instead of $59, and Ultra (3,000 credits) is $40/month yearly instead of $129. A yearly plan is a big commitment, so only buy it if you already know you like Higgsfield.</p>
+        </li>
+        <li id="minimax-h3-family">
+          <strong><a href="https://www.minimax.io/blog/minimax-h3-family" target="_blank" rel="noopener noreferrer">MiniMax H3 Family</a></strong> <span class="date-tag">Nov 26</span>
+          <p>MiniMax, the company behind Hailuo, grouped its video models into one family. The top H3 model makes 2K video and lets you swap one person, piece of clothing, or object, or relight part of a shot, without changing the rest of the frame. H3-Lite is the cheapest, at about $0.20 for a 5-second test clip. It's sold by the second through MiniMax's developer platform, but it shows where editing tools are going: fixing one detail instead of redoing the whole shot.</p>
+        </li>
+        <li id="hitpaw-edimakor-5-4">
+          <strong><a href="https://ai.watch.impress.co.jp/docs/news/2159565.html" target="_blank" rel="noopener noreferrer">HitPaw Edimakor 5.4</a></strong> <span class="date-tag">Nov 26, Japanese article</span>
+          <p>This low-cost desktop video editor added a "video mode" for AI story videos with several scenes and camera moves. It can also now swap a person's look, movement, or outfit in a clip, and it has 20 new animated caption styles. Its holiday sale runs through Dec 11. It's a beginner-friendly option if you want one app that both makes and edits clips.</p>
+        </li>
+        <li id="kandinsky-6-5-from-sber">
+          <strong><a href="https://www.riseproductive.com/news/sber-kandinsky-6-5-image-video-launch-20261126" target="_blank" rel="noopener noreferrer">Kandinsky 6.5 from Sber</a></strong> <span class="date-tag">Nov 26</span>
+          <p>Russia's Sber released new image and video models that can put several reference characters in one clip, set the first and last frames, and make 2K clips up to 10 seconds long. For now it's only in Sber's GigaChat app, so it's just one to know about.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-11-27">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: storyboard first, then let the storyboard direct the clip.</strong> <span class="date-tag">Brief of Nov 27</span>
+          <p>Kling's <a href="https://kling.ai/blog/how-to-make-storyboards" target="_blank" rel="noopener noreferrer">storyboarding guide</a> explains a method that works in most tools that take reference images, including Flow:</p>
+          <ol class="tip-steps">
+            <li>Pick one short scene and list 3 or 4 key moments, for example: she opens the door, sees the empty room, turns back.</li>
+            <li>Make a simple storyboard image with one panel per moment, using the same character and lighting words in every panel.</li>
+            <li>Attach your character image and the storyboard as references, and give each one a job in your prompt, for example: "Use Image 1 for the character's look. Use Image 2 for shot order, framing, and camera direction." Then describe the finished scene, not the grid.</li>
+            <li>If a shot drifts, regenerate just that one moment instead of the whole scene.</li>
+          </ol>
+          <p>Telling the model what each reference is for usually gives you much more control than just attaching images.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Enjoy your Friday and the leftovers.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-11-26">
+      <h2>Thursday, November 26, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Happy Thanksgiving! It's a lighter news day, so here's a short brief.</p>
+      <ul class="research-list">
+        <li id="luma-adds-a-character-library-and-brand-kit">
+          <strong><a href="https://lumalabs.ai/news/brand-kit-character-library" target="_blank" rel="noopener noreferrer">Luma adds a Character Library and Brand Kit</a></strong> <span class="date-tag">Nov 25</span>
+          <p>You can now save a character's face, body, wardrobe, and expressions in Luma once, then type @ and their name in any later prompt so they look the same from shot to shot. It's open on every plan, not just business plans. Characters that change looks between scenes are the biggest problem in AI short films, so this is worth trying.</p>
+        </li>
+        <li id="runway-now-works-inside-chat-assistants">
+          <strong><a href="https://ashutoshai.com/ai-compass/2026/11/24/runway-mcp-connector-chatgpt-claude-cursor/" target="_blank" rel="noopener noreferrer">Runway now works inside chat assistants</a></strong> <span class="date-tag">Nov 24</span>
+          <p>A new connector lets you sign in with your Runway account and make Runway images and video right from ChatGPT, Claude, Grok Bot, and others, with no technical setup. It uses your normal Runway credits. It's mostly built for ads, but it's handy for drafting shots while you're writing a script in chat.</p>
+        </li>
+        <li id="civitai-metadata-studio">
+          <strong><a href="https://civitai.com/articles/39668/whats-inside-that-ai-image-meet-civitai-metadata-studio" target="_blank" rel="noopener noreferrer">Civitai Metadata Studio</a></strong> <span class="date-tag">Nov 24</span>
+          <p>This free browser tool opens an AI image and shows the "recipe" saved inside it, like the prompt, seed, and model settings, when the app that made it kept them. It's a good way to work out how you got an old image you liked, or to learn from other people's images.</p>
+        </li>
+        <li id="x-s-new-vertical-video-editor">
+          <strong><a href="https://techcrunch.com/2026/11/25/xs-latest-update-for-creators-focuses-on-vertical-video/" target="_blank" rel="noopener noreferrer">X's new vertical video editor</a></strong> <span class="date-tag">Nov 25</span>
+          <p>X's built-in editor can now record in segments, add green-screen backgrounds, turn wide video into vertical video, and caption it automatically. That makes it a quick way to cut a vertical teaser of your short for social media. What you get depends on your region.</p>
+        </li>
+        <li id="sensenova-u1-6-a-free-open-source-image-model">
+          <strong><a href="https://thekstate.com/frontier/creative-frontier-daily/creative-frontier-daily-2026-11-26" target="_blank" rel="noopener noreferrer">SenseNova U1.6, a free open-source image model</a></strong> <span class="date-tag">Nov 24</span>
+          <p>SenseTime released a free image generator and editor that checks its own work and redraws garbled text. It already works in ComfyUI. It's an option if you ever want to make title cards or posters on your own computer.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-11-26">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: make a character sheet before you shoot.</strong> <span class="date-tag">Brief of Nov 26</span>
+          <p>Before your next scene, make one reference image for your main character and reuse it everywhere:</p>
+          <ol class="tip-steps">
+            <li>In Gemini or Grok, prompt: "Character sheet of [name, age, look, outfit], front view, side view, and back view, plus three expressions (calm, worried, smiling), plain gray background, consistent lighting."</li>
+            <li>Regenerate until the face looks right, then save that one image.</li>
+            <li>Attach it as the reference image in Flow (or Luma's new Character Library) for every shot that character is in, and reuse the same outfit and lighting words in each prompt.</li>
+          </ol>
+          <p>One good sheet saves a lot of retries, and it's the same method that <a href="https://lumalabs.ai/news/brand-kit-character-library" target="_blank" rel="noopener noreferrer">Luma's Character Library</a> is built on.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Enjoy the holiday and your time with family.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-11-25">
+      <h2>Wednesday, November 25, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's your Wednesday brief.</p>
+      <ul class="research-list">
+        <li id="google-flow-now-makes-15-second-shots-and-can-extend-them">
+          <strong><a href="https://www.digitaltrends.com/computing/google-brings-15-second-clips-and-scene-extension-to-flow-with-omni-1-2/" target="_blank" rel="noopener noreferrer">Google Flow now makes 15-second shots and can extend them</a></strong> <span class="date-tag">Nov 24</span>
+          <p>Flow's Omni Flash model can now make one continuous 15-second scene, and you can add up to 10 more seconds per prompt. You can also restyle a shot, for example turn it into a blue-hour rainstorm, and keep the faces, furniture, and camera move. Since you already use Flow, this is the most useful one for you: you get long enough takes for a line of dialogue or a slow reveal. The 15-second length and extensions need a Google AI Plus, Pro, or Ultra plan.</p>
+        </li>
+        <li id="magi-2-from-sand-ai">
+          <strong><a href="https://sand.ai/blog/magi-2/" target="_blank" rel="noopener noreferrer">MAGI-2 from Sand AI</a></strong> <span class="date-tag">Nov 24</span>
+          <p>This is a big new video model. It makes up to 30 seconds of 1080p video with sound in one go and accepts up to 20 reference images, clips, or audio files. The company says an open-source release is coming. Keep an eye on it as a possible rival to Kling and Veo for longer story beats.</p>
+        </li>
+        <li id="midjourney-niji-8">
+          <strong><a href="https://nijijourney.com/blog/niji-8" target="_blank" rel="noopener noreferrer">Midjourney Niji 8</a></strong> <span class="date-tag">Nov 24</span>
+          <p>Midjourney's anime-style model is faster and more coherent. It also has a new Edit feature that keeps a character consistent: you give it a character sheet and a background, then say "put the character from image 1 into image 2." It's worth a look if any of your stories would suit an illustrated or anime look.</p>
+        </li>
+        <li id="higgsfield-editing-room">
+          <strong><a href="https://higgsfield.ai/blog/higgsfield-editing-room" target="_blank" rel="noopener noreferrer">Higgsfield Editing Room</a></strong> <span class="date-tag">Nov 20</span>
+          <p>You upload your own footage, up to 10 minutes long, and change just one moment of it: swap a person, change the angle or location, add a camera move, or relight it. The edits stack, and you can compare each one with the original, so you can fix one bad beat without regenerating the whole clip.</p>
+        </li>
+        <li id="suno-visuals">
+          <strong><a href="https://routenote.com/blog/suno-launches-visuals-ai-music-videos/" target="_blank" rel="noopener noreferrer">Suno Visuals</a></strong> <span class="date-tag">Nov 24</span>
+          <p>Suno can now turn a song in your library into video clips up to 15 seconds long that follow the music and can lip-sync to the vocals. It's handy if you want a music-driven opening or trailer for one of your shorts.</p>
+        </li>
+        <li id="black-friday-prices-to-know">
+          <strong>Black Friday prices to know</strong> <span class="date-tag">Brief of Nov 25</span>
+          <p><a href="https://ai24updates.com/updates/2026-11-18-1000" target="_blank" rel="noopener noreferrer">Kling</a> is offering 50% off the first year of annual plans (Standard is about $60 for year one, then the normal price), and new monthly users get 35% off for three months. The sale runs into early December. <a href="https://higgsfield.ai/blog/higgsfield-black-friday-market" target="_blank" rel="noopener noreferrer">Higgsfield's Black Friday Market</a> sells discounted credit packs and "Bonus Seconds" for Kling 4.0, Seedance 2.5, and others through Nov 30. Bonus Seconds expire 72 hours after you buy them, so only get them when you're ready to generate.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-11-25">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: build a full scene in Flow with Extend.</strong> <span class="date-tag">Brief of Nov 25</span>
+          <p>Flow's <a href="https://support.google.com/flow/answer/16935718?hl=en" target="_blank" rel="noopener noreferrer">Extend and scene-building tools</a> let you grow one good shot into a longer, unbroken moment:</p>
+          <ol class="tip-steps">
+            <li>Generate your best opening shot at 15 seconds, using a single camera move.</li>
+            <li>Select the clip and click <strong>Extend</strong>. Describe only what happens next, such as "she turns toward the window as thunder rolls." Keep the same lighting words you used before.</li>
+            <li>If a new character or prop enters, attach a reference image so they look right.</li>
+            <li>Arrange the clips in Scenebuilder, trim the seams, and download.</li>
+          </ol>
+          <p>Short, specific prompts for each extension keep the scene from drifting. Try one 30-second moment today and see how it holds up.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a great Wednesday, and happy Thanksgiving week.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-11-24">
+      <h2>Tuesday, November 24, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's your Tuesday brief.</p>
+      <ul class="research-list">
+        <li id="kling-4-0-now-does-native-4k-and-10-bit-hdr">
+          <strong><a href="https://www.vp-land.com/stories/kling-4-0-adds-native-4k-and-10-bit-hdr-output" target="_blank" rel="noopener noreferrer">Kling 4.0 now does native 4K and 10-bit HDR</a></strong> <span class="date-tag">Nov 19–20</span>
+          <p>Kling 4.0 can now output video at 4K, and HDR also works at 1080p. It supports 21:9 widescreen framing too. For a short film, the payoff is in night, neon, and backlit scenes, which keep more detail in the shadows and highlights and are easier to color-grade later. HDR costs extra per second.</p>
+        </li>
+        <li id="genie-4-arrives-in-project-genie">
+          <strong><a href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/" target="_blank" rel="noopener noreferrer">Genie 4 arrives in Project Genie</a></strong> <span class="date-tag">Nov 18</span>
+          <p>Google AI Ultra subscribers can now use Genie 4: you type a new prompt mid-session and the world you're walking through changes. There's also a helper agent for building worlds and a community gallery where you can remix other people's worlds. AI Pro users can join a waitlist. It could be a fun way to scout locations for a story.</p>
+        </li>
+        <li id="runway-adds-minimax-h3-image">
+          <strong><a href="https://runway.com/changelog" target="_blank" rel="noopener noreferrer">Runway adds MiniMax H3 Image</a></strong> <span class="date-tag">Nov 20, paid plans</span>
+          <p>This is a fast, low-cost image model that accepts up to 16 reference images. That many references makes it easier to keep a character or set looking the same across a batch of starting frames.</p>
+        </li>
+        <li id="gemini-app-can-now-make-gifs">
+          <strong><a href="https://www.theverge.com/tech/1038771/googles-gemini-app-can-now-make-gifs" target="_blank" rel="noopener noreferrer">Gemini app can now make GIFs</a></strong> <span class="date-tag">Nov 20</span>
+          <p>The app uses Gemini Omni 1.2 Flash to make looping clips about 3 seconds long. They're handy for quick motion tests or teasers you can share. It's rolling out in the US and several other countries.</p>
+        </li>
+        <li id="midjourney-v9-may-cost-about-twice-as-much-per-image">
+          <strong><a href="https://theinference.org/article/midjourney-says-v9-could-double-its-cost-per-image" target="_blank" rel="noopener noreferrer">Midjourney V9 may cost about twice as much per image</a></strong> <span class="date-tag">heads-up</span>
+          <p>At Midjourney's Nov 11 office hours, founder David Holz said V9 is due within about 30 days. He also said each image could cost about twice as much, which means fewer images per plan, though no final price is set. If you use Midjourney for stills, now is a good time to make your key character images on the current version.</p>
+        </li>
+        <li id="nvidia-sana-video-2-0">
+          <strong><a href="https://deniz.in/nvidia-s-open-source-sana-video-2-0-generates-720p-video-in-four-steps" target="_blank" rel="noopener noreferrer">NVIDIA SANA-Video 2.0</a></strong> <span class="date-tag">Nov 23</span>
+          <p>NVIDIA released a free, open-source text-to-video model that makes 720p clips in seconds, and there's a browser demo you can try. It's not as polished as Kling or Veo, but it's a no-cost way to sketch out shot ideas.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-11-24">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: give each shot one camera move.</strong> <span class="date-tag">Brief of Nov 24</span>
+          <p>Kling 4.0 now handles push-ins, pull-outs, pans, tracking shots, and orbits well (<a href="https://kling.ai/quickstart/kling-4-model-user-guide" target="_blank" rel="noopener noreferrer">Kling 4.0 guide</a>). The most common mistake is asking for several moves in one clip. Try writing every prompt in this order:</p>
+          <ol class="tip-steps">
+            <li>Shot size: wide, medium, or close-up.</li>
+            <li>Subject and action: "the old man sets down the letter."</li>
+            <li>One camera move, chosen for emotion: a slow push-in for tension or a realization, a pull-out for loneliness or an ending, a tracking shot to follow a walk, an orbit for a big reveal.</li>
+            <li>Light and mood: "warm lamplight, rainy window."</li>
+          </ol>
+          <p>Make 3 or 4 shots this way and cut them together, and your scene will read like it had a director. If you have a night scene, try it in HDR and compare the shadows.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a good Tuesday.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-11-23">
+      <h2>Monday, November 23, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Good morning! Here's your Monday brief, covering the weekend and late last week.</p>
+      <ul class="research-list">
+        <li id="google-flow-is-retiring-some-video-models-on-dec-5">
+          <strong><a href="https://support.google.com/flow/answer/16352836?hl=en" target="_blank" rel="noopener noreferrer">Google Flow is retiring some video models on Dec 5</a></strong> <span class="date-tag">Brief of Nov 23</span>
+          <p>After December 5, you won't be able to use Veo 3.1 Fast, Veo 3.1 Quality, or Omni Flash 1.1 in Flow. Google recommends switching to Omni Flash 1.2 or Veo 3.1 Lite. Veo Extend is already gone, so extending a clip now needs a paid Google AI plan plus Omni Flash 1.2. If any of your shots still use the older models, finish them or move them over before the 5th.</p>
+        </li>
+        <li id="kling-image-4-0">
+          <strong><a href="https://kling.ai/blog/kling-image-4-stunningly-realistic-sharp-precise" target="_blank" rel="noopener noreferrer">Kling Image 4.0</a></strong> <span class="date-tag">Nov 18</span>
+          <p>Kling's new image model is sharper on skin and lighting, outputs native 8K, and can make sets of matching images. That's useful for starting frames and for keeping a character looking the same across shots.</p>
+        </li>
+        <li id="5-new-google-flow-tools">
+          <strong><a href="https://blog.google/innovation-and-ai/models-and-research/google-labs/new-google-flow-tools/" target="_blank" rel="noopener noreferrer">5 new Google Flow tools</a></strong> <span class="date-tag">Nov 12</span>
+          <p>This landed just before last week, but it fits your workflow well. Character Poster and Character Arc help keep a character consistent, even as they age. Pocket Studio makes extra camera angles from a single phone clip, and there are two new style tools, Pixel Machine and Lucid Glass.</p>
+        </li>
+        <li class="note-item" id="note-2026-11-23">
+          <strong>Recap</strong> <span class="date-tag">Brief of Nov 23</span>
+          <p>Pika Enact and Ideogram 4.6, from midweek, were in <a href="#brief-2026-11-21">Saturday's brief</a> if you want a recap.</p>
+        </li>
+        <li class="tip-item" id="tip-2026-11-23">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try today: lock your main character before you animate.</strong> <span class="date-tag">Brief of Nov 23</span>
+          <p>In Flow, pick Omni Flash 1.2 and use Ingredients/References to Video (<a href="https://support.google.com/flow/answer/16352836?hl=en" target="_blank" rel="noopener noreferrer">model comparison</a>). Make 2 or 3 clean stills of your main character in the same outfit and lighting: a front view, a three-quarter view, and a full body. Reuse those exact images as references in every shot, and in the prompt describe only what changes, like the action, camera move, and setting. Keep one written character line, such as "gray-haired man, navy wool coat, round glasses," and paste it word for word into every prompt. That habit catches most face and wardrobe drift, and it also moves you off the models that retire December 5.</p>
+        </li>
+      </ul>
+      <p class="brief-signoff">Have a good week.</p>
+    </section>
+    <section class="section brief-group" id="brief-2026-11-21">
+      <h2>Saturday, November 21, 2026 <a class="brief-top" href="#jump">↑ Jump to date</a></h2>
+      <p class="brief-intro">Here's your first brief, covering news from roughly the past week.</p>
+      <ul class="research-list">
+        <li id="pika-enact">
+          <strong><a href="https://pika.art/blog/pika-enact" target="_blank" rel="noopener noreferrer">Pika Enact</a></strong> <span class="date-tag">Nov 18</span>
+          <p>This is a research preview of a live "directing on set" tool. You move actors with the mouse, give performance notes, and steer the camera while picture and sound generate in real time. It's enterprise-only for now, but it shows where cinematic AI video is heading.</p>
+        </li>
+        <li id="ideogram-46">
+          <strong><a href="https://ideogram.ai/models/4.6/" target="_blank" rel="noopener noreferrer">Ideogram 4.6</a></strong> <span class="date-tag">Nov 19</span>
+          <p>The new model makes and edits images in native 4K, so the detail is generated at full size instead of upscaled afterward. You can stack precise edits without changing the rest of the frame, which makes it a good fit for character stills and keyframes you want to polish before animating.</p>
+        </li>
+        <li id="krea-video-swap">
+          <strong><a href="https://www.krea.ai/docs/changelog" target="_blank" rel="noopener noreferrer">Krea Video Swap and Drama Studio</a></strong> <span class="date-tag">Nov 20–21</span>
+          <p>Video Swap replaces a person, face, outfit, or object in a clip you already have. Krea says it keeps the original motion, camera moves, cuts, and audio, but it needs a paid plan. Drama Studio opened to everyone today with 12 new visual styles and a cast of voices with a range of accents, which helps if you want the same characters across a short story.</p>
+        </li>
+        <li id="elevenlabs-black-friday">
+          <strong><a href="https://elevenlabs.io/black-friday-promo" target="_blank" rel="noopener noreferrer">ElevenLabs Black Friday</a></strong> <span class="date-tag">through Dec 1</span>
+          <p>The Creator annual plan is $99 for the first year, which is 55% off, and the deal ends Dec 1 at 8:59 PM Pacific. ElevenLabs is also running a free contest called The Year of More with $200K in prizes, and entries close Nov 30.</p>
+        </li>
+        <li id="flux-in-production">
+          <strong><a href="https://www.encodeclub.com/programmes/bfl-flux-in-production" target="_blank" rel="noopener noreferrer">FLUX: In Production</a></strong> <span class="date-tag">announced Nov 18</span>
+          <p>Black Forest Labs, the company behind the FLUX image models, is running a worldwide AI short-film competition with a prize pool of more than $25K, including a $10K top prize. Apply by Nov 30 and submit by Dec 11, and you keep the rights to your film. It could be a nice portfolio piece if you're looking for work in this field.</p>
+        </li>
+        <li class="tip-item" id="character-sheet-tip">
+          <span class="tip-label">Practical tip</span> <strong>Tip to try: make a character sheet before you generate video.</strong> <span class="date-tag">Brief of Nov 21</span>
+          <p>Skip the single portrait and make one still that shows your character from the front, side, and back, plus a close-up of the face. Give the video tool that sheet (and a location image, if you have one) as references. In the prompt, say which image is the character and which is the place, then describe the action and one camera move. Pause wherever a new angle shows up and compare it to the sheet so you catch drift early. <a href="https://learn.scenario.com/video/reference-to-video/article" target="_blank" rel="noopener noreferrer">Scenario's walkthrough</a> shows the whole workflow step by step.</p>
+        </li>
+      </ul>
+    </section>
     </div>
+
+    <div class="section" id="tips">
+      <h2>All Practical Tips</h2>
+      <ul class="tips-index">
+        <li><a href="#tip-2026-12-23">Dec 23</a> · Upscale your best takes, not every take</li>
+        <li><a href="#tip-2026-12-22">Dec 22</a> · Compare a new model against a shot you already like</li>
+        <li><a href="#tip-2026-12-21">Dec 21</a> · Fix a dialogue line with lip sync instead of regenerating the shot</li>
+        <li><a href="#tip-2026-12-17">Dec 17</a> · Ask for hard cuts on purpose</li>
+        <li><a href="#tip-2026-12-16">Dec 16</a> · Give each character one designed voice and reuse it</li>
+        <li><a href="#tip-2026-12-15">Dec 15</a> · Plan a minute of video as a timed shot list</li>
+        <li><a href="#tip-2026-12-14">Dec 14</a> · Write a long clip as a numbered shot list</li>
+        <li><a href="#tip-2026-12-11">Dec 11</a> · Use cutaways to hide jumps between AI clips</li>
+        <li><a href="#tip-2026-12-10">Dec 10</a> · Color-match your shots</li>
+        <li><a href="#tip-2026-12-09">Dec 9</a> · Build a "set plate" for your scene</li>
+        <li><a href="#tip-2026-12-08">Dec 8</a> · Add room tone under your dialogue</li>
+        <li><a href="#tip-2026-12-07">Dec 7</a> · Shot/reverse shot for a two-person scene</li>
+        <li><a href="#tip-2026-12-04">Dec 4</a> · Keep the light coming from the same side</li>
+        <li><a href="#tip-2026-12-03">Dec 3</a> · Keep dialogue scenes on one side of "the line."</li>
+        <li><a href="#tip-2026-12-02">Dec 2</a> · J-cuts and L-cuts</li>
+        <li><a href="#tip-2026-12-01">Dec 1</a> · A lip-synced dialogue shot</li>
+        <li><a href="#tip-2026-11-30">Nov 30</a> · Control the camera move with a first and last frame</li>
+        <li><a href="#tip-2026-11-27">Nov 27</a> · Storyboard first, then let the storyboard direct the clip</li>
+        <li><a href="#tip-2026-11-26">Nov 26</a> · Make a character sheet before you shoot</li>
+        <li><a href="#tip-2026-11-25">Nov 25</a> · Build a full scene in Flow with Extend</li>
+        <li><a href="#tip-2026-11-24">Nov 24</a> · Give each shot one camera move</li>
+        <li><a href="#tip-2026-11-23">Nov 23</a> · Lock your main character before you animate</li>
+        <li><a href="#character-sheet-tip">Nov 21</a> · Make a character sheet before you generate video</li>
+      </ul>
+    </div>
+
+    <section class="section" id="research-notes">
+      <h2>Research Notes</h2>
+      <div class="research-note" id="motion-transfer-research-2026-11-22">
+        <h3>Motion-transfer tools for the Greek dance recast <span class="date-tag">Sunday, Nov 22, 2026</span></h3>
+        <p class="brief-intro">Prepared for Story Producer's Greek dance recast: which tools can take a video of a real person doing a dance and recreate it with Kory's Greek character. This is the full comparison sent to Story Producer; the ranking comes from each tool's documented features and limits, not side-by-side tests.</p>
+        <p>Here's the motion-transfer answer for Kory's dance recast, checked against official pages as of Nov 22, 2026. I haven't run side-by-side tests, so the ranking comes from each tool's documented features and limits.</p>
+        <h4>Top 3:</h4>
+        <ol class="tip-steps" id="motion-transfer-top-3">
+          <li>Kling VIDEO 3.0 Motion Control is the best dedicated tool for putting a real full-body dance onto a character still. It outputs 1080p and has face Element Binding to hold identity. Cost is 9 credits/s Standard or 12/s Pro, so a 10s Standard clip is 90 credits; the Standard plan is about $8.80/mo for 660 credits. Max length is 30s when the character's orientation follows the video, or 10s when it follows the image. Use one continuous take with the whole body visible, no cuts, and no camera moves. Guide: <a href="https://kling.ai/quickstart/motion-control-user-guide" target="_blank" rel="noopener noreferrer">https://kling.ai/quickstart/motion-control-user-guide</a></li>
+          <li>Higgsfield Genjutsu Motion Transfer recasts the filmed dancer as the new character while keeping the original camera and timing, and it accepts several reference images (headshot, full body, drapery). A 15s clip costs about 105 credits (~$5) at 720p or 300 credits (~$15) at 1080p. Plans are Starter $19/mo or Plus $59/mo. Clips run 4–30s. <a href="https://higgsfield.ai/blog/higgsfield-genjutsu" target="_blank" rel="noopener noreferrer">https://higgsfield.ai/blog/higgsfield-genjutsu</a></li>
+          <li>Luma Ray 3.2 Modify Video does cinematic video-to-video recasting with Bodies + Poses and Faces controls. It costs 144 credits/s at 1080p, so 10s is 1,440 credits; Plus is $30/mo for 10k credits. Max is 20s at 24fps. It can lose fidelity on fast or occluded dancing. <a href="https://lumalabs.ai/learning-center/articles/ray-3-2-video-to-video" target="_blank" rel="noopener noreferrer">https://lumalabs.ai/learning-center/articles/ray-3-2-video-to-video</a></li>
+        </ol>
+        <p id="motion-transfer-alternatives"><strong>Not top picks:</strong> Runway Act-Two is officially meant for framing from the waist up, so it's weak for full-body dance, and Aleph is an editing tool, not motion transfer. Wan 2.2 Animate officially lists dance replication ($0.12–0.18/s, 2–30s), but it's API-first. Viggle V4 handles long choreography (1 min or more) cheaply but looks less photoreal.</p>
+        <p id="motion-transfer-flow"><strong>Google Flow:</strong> Flow has no named Kling-style motion control tool. It does have Gemini Omni Flash 1.2 video-to-video editing with image ingredients, and Google's own example prompt is "Apply the pose and motion from input video to provided character from this image." Kory can edit 10s per pass (15s on Plus/Pro/Ultra) at 3 credits/s at 720p, so 10s is 30 credits. I couldn't confirm how well it holds the exact dance steps. <a href="https://support.google.com/flow/answer/16935718" target="_blank" rel="noopener noreferrer">https://support.google.com/flow/answer/16935718</a></p>
+        <h4>Suggested workflow:</h4>
+        <ol class="tip-steps" id="motion-transfer-workflow">
+          <li>In Flow (Nano Banana), make a FULL-BODY photoreal still of the Greek man in a pose close to the dance's first frame, with hands visible and clear himation folds. A headshot alone won't drive a full-body dance well.</li>
+          <li>Try the Omni V2V edit in Flow first, since he already has credits there.</li>
+          <li>If the steps or the cloth fall apart, take the same still and dance clip to Kling Motion Control (or to Higgsfield or Luma to keep the original camera).</li>
+          <li>Bring the finished clip back into Flow Scenebuilder for the other shots.</li>
+        </ol>
+        <p>Cloth physics is a weak spot for all of these tools, so expect a few retries. For dances longer than 20–30s, work in chunks and cut them together.</p>
+      </div>
+    </section>
   </div>
 
-  <footer>AI Tools Scout Research Index · Part of Kory's Dashboard</footer>
+  <footer>AI Tools Scout Research Index · Part of Kory's Dashboard · Archive updated December 23, 2026</footer>
+  <script>
+    (function () {
+      var input = document.getElementById('brief-filter');
+      var status = document.getElementById('filter-status');
+      if (!input) return;
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.brief-group'));
+      var research = document.getElementById('research-notes');
+      function apply() {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0, total = 0;
+        groups.forEach(function (g) {
+          var items = Array.prototype.slice.call(g.querySelectorAll('.research-list > li'));
+          var any = false;
+          items.forEach(function (li) {
+            total++;
+            var hit = !q || li.textContent.toLowerCase().indexOf(q) !== -1 || g.querySelector('h2').textContent.toLowerCase().indexOf(q) !== -1;
+            li.hidden = !hit;
+            if (hit) { any = true; shown++; }
+          });
+          g.hidden = !any;
+        });
+        if (research) {
+          research.hidden = !!q && research.textContent.toLowerCase().indexOf(q) === -1;
+        }
+        status.textContent = q ? (shown + ' of ' + total + ' entries match') : '';
+      }
+      input.addEventListener('input', apply);
+      // If a link points at a hidden entry, clear the filter so the target is visible.
+      window.addEventListener('hashchange', function () {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var el = id && document.getElementById(id);
+        if (el && input.value && (el.hidden || el.closest('[hidden]'))) { input.value = ''; apply(); el.scrollIntoView(); }
+      });
+    })();
+  </script>
 </body>
 </html>
