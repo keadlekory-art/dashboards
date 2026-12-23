@@ -4,75 +4,116 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kory's Dashboards</title>
-  <meta name="description" content="Every dashboard, tracker and reference sheet of Kory Keadle in one place.">
-  <meta name="theme-color" content="#0f1115">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%234f8cff'%3E%E2%97%86%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Kory Keadle's dashboards, creative tools and files in one place.">
+  <meta name="theme-color" content="#c6cdcf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f2b2d'/%3E%3Cpath d='M4 22 14 9v13L28 9' fill='none' stroke='%23b9f0d8' stroke-width='3'/%3E%3C/svg%3E">
   <script src="/gate.js"></script>
   <link rel="stylesheet" href="/gate.css">
   <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Kory's Dashboards, home"><span class="brand-mark" aria-hidden="true">◆</span> Kory's Dashboards</a>
-      <nav aria-label="Main">
-        <a href="#top">Home</a>
-        <a href="#about-me">About Me</a>
-        <a href="#dashboards">Dashboards</a>
-        <a href="#about">About</a>
-        <a href="grok-dashboard/" class="nav-cta">Grok Dashboard</a>
-      </nav>
-    </div>
+  <header class="top wrap">
+    <h1><a href="/">Kory's Dashboards</a></h1>
+    <nav aria-label="Main"><a href="/start-page/">Start page</a><a href="/weather/">Weather</a><a href="#library">Library</a><a href="#about-me">About me</a><a href="#" data-gate-lock>Lock</a></nav>
   </header>
 
-  <main id="main">
-    <section class="hero" id="top">
-      <div class="hero-inner">
-        <p class="eyebrow">Welcome back</p>
-        <h1>Kory Keadle's <span class="grad">Dashboards</span></h1>
-        <p class="lead" id="tagline">Every dashboard, tracker and reference in one place.</p>
-        <div class="stats" id="stats" aria-live="polite"></div>
+  <main id="main" class="wrap-main">
+    <div class="wrap">
+    <section class="screen main-screen" aria-label="Clock and Google search">
+      <div><div class="clock" id="clock"></div><div class="date" id="date"></div></div>
+      <form class="google" action="https://www.google.com/search" method="get" target="_blank" rel="noopener" role="search">
+        <label for="q">Search Google</label>
+        <div class="google-row">
+          <input id="q" name="q" type="search" autocomplete="off" required>
+          <button class="key" type="submit">Search</button>
+          <button class="key alt" type="submit" name="udm" value="2">Images</button>
+        </div>
+      </form>
+      <p class="readout" id="readout"><span class="hint">Point at a pad to see what it does. Press 1 to 8 to open one, or / to search.</span></p>
+    </section>
+
+    <section class="modules" aria-label="AI dashboards">
+      <article class="module" style="--c:var(--grok)">
+        <div class="scope screen" data-wave="grok"></div>
+        <h2><a href="/grok-dashboard/">Grok Dashboard</a></h2>
+        <p>Bots, story projects, storyboards and searchable prompt notes.</p>
+        <ul><li><a href="/grok-dashboard/#bots">Bots</a></li><li><a href="/grok-dashboard/#projects">Projects</a></li><li><a href="/grok-dashboard/#grok-files">Files</a></li></ul>
+      </article>
+      <article class="module" style="--c:var(--claude)">
+        <div class="scope screen" data-wave="claude"></div>
+        <h2><a href="/claude-dashboard/">Claude Dashboard</a></h2>
+        <p>Your Claude folder, the index, and everything built so far.</p>
+        <ul><li><a href="https://docs.google.com/spreadsheets/d/1nBBdqEHRU8RfdJ_mmpZka3w2SWjGrUTl92yM066VoHU/edit" target="_blank" rel="noopener noreferrer">Index</a></li><li><a href="https://drive.google.com/drive/folders/1hBX5J4w3B3DxRdG4DhUXpB2WIQXke9Kx" target="_blank" rel="noopener noreferrer">Folder</a></li><li><a href="/claude-dashboard/#projects">Projects</a></li></ul>
+      </article>
+      <article class="module" style="--c:var(--gemini)">
+        <div class="scope screen" data-wave="gemini"></div>
+        <h2><a href="/gemini-dashboard/">Gemini Dashboard</a></h2>
+        <p>Google's AI tools, prompt notes and Flow projects.</p>
+        <ul><li><a href="/gemini-dashboard/#tools">Tools</a></li><li><a href="/gemini-dashboard/#prompts">Prompts</a></li><li><a href="https://drive.google.com/drive/folders/1E-KsyxthrW4dgKJtl0Qs5Cp7mxRZWAob" target="_blank" rel="noopener noreferrer">Flow projects</a></li></ul>
+      </article>
+    </section>
+
+    <section class="bank" aria-labelledby="tools-h">
+      <h2 id="tools-h">Creative tools</h2>
+      <ul class="pads" id="tool-pads"></ul>
+    </section>
+
+    <div class="banks">
+      <section class="bank" aria-labelledby="files-h">
+        <h2 id="files-h">Mail and files</h2>
+        <ul class="pads" id="file-pads"></ul>
+      </section>
+      <section class="bank" id="personal" aria-labelledby="personal-h">
+        <div class="bank-head"><h2 id="personal-h">Personal</h2><span><button class="text-btn" type="button" id="personal-add">Add link</button> &nbsp; <button class="text-btn" type="button" id="personal-edit" hidden>Edit</button></span></div>
+        <ul class="pads" id="personal-pads"></ul>
+        <p class="note" id="personal-note"></p>
+      </section>
+    </div>
+    </div>
+
+    <section class="library" id="library" aria-labelledby="library-h">
+      <div class="wrap">
+        <h2 id="library-h">Library</h2>
+        <div class="tools">
+          <label for="search" class="visually-hidden">Search the library</label>
+          <input id="search" type="search" placeholder="Search dashboards and documents" autocomplete="off">
+          <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+        </div>
+        <p id="count" role="status"></p>
+        <div id="content"></div>
+        <noscript><p class="empty">Turn on JavaScript to see the library.</p></noscript>
       </div>
     </section>
 
-    <section class="container about-me" id="about-me" aria-labelledby="about-me-heading">
+    <section class="about wrap" id="about-me" aria-labelledby="about-me-heading">
       <h2 id="about-me-heading">About Me</h2>
       <p>I'm Kory Keadle, a Santa Cruz native, educator, and technologist with over 25 years of hands-on experience in computing. For years, I taught computer science and information technology at <a href="https://svcte.metroed.net/" target="_blank" rel="noopener noreferrer">Silicon Valley Career Technical Education</a>.</p>
       <p>Today, my work centers on generative AI filmmaking and archival media restoration. I produce cinematic AI short stories using Google Flow (Veo), Gemini, Grok, ElevenLabs, and Artlist—handling everything from storyboarding and character consistency to crafting shot prompts in authentic camera language. Alongside my AI filmmaking, I restore and preserve archival video and audio using tools like Real-ESRGAN.</p>
       <p>I love learning how each new AI tool works and sharing what I discover. I'm open to remote work in AI training and evaluation, AI education, and AI video creation.</p>
     </section>
-
-    <section class="container" id="dashboards" aria-labelledby="dash-heading">
-      <h2 id="dash-heading" class="visually-hidden">All dashboards</h2>
-      <div class="toolbar">
-        <div class="search">
-          <label for="search" class="visually-hidden">Search dashboards</label>
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="search" type="search" placeholder="Search dashboards, bots, topics…  ( press / )" autocomplete="off">
-        </div>
-        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
-      </div>
-      <p class="result-count" id="count" role="status" aria-live="polite"></p>
-      <div id="content"></div>
-      <noscript><p class="empty">This page needs JavaScript to list the dashboards. See dashboards.json for the raw list.</p></noscript>
-    </section>
-
-    <section class="container about" id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About this hub</h2>
-      <p>This is the front door to all of Kory's dashboards. Each card is one entry in <code>dashboards.json</code>, so new dashboards appear here as soon as they are added. A lock badge means the page is private and needs you to be signed in to your Grok Bot account to open it.</p>
-    </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <span>© <span id="year"></span> Kory Keadle</span>
-      <span>Maintained by Dashboard Manager · <a href="https://github.com/keadlekory-art/dashboards" target="_blank" rel="noopener noreferrer">Source on GitHub</a></span>
-    </div>
-  </footer>
+  <footer class="wrap"><span>© <span id="year"></span> Kory Keadle</span><a href="https://github.com/keadlekory-art/dashboards" target="_blank" rel="noopener noreferrer">Source on GitHub</a></footer>
 
-  <script src="js/app.js"></script>
+  <dialog id="add-dialog" aria-labelledby="add-h">
+    <form id="add-form" novalidate>
+      <h2 id="add-h">Add a personal link</h2>
+      <label for="add-name">Name</label><input id="add-name" maxlength="40" autocomplete="off">
+      <label for="add-url">Web address</label><input id="add-url" inputmode="url" autocomplete="off" placeholder="https://">
+      <p class="error" id="add-error" role="alert" hidden></p>
+      <div class="actions"><button class="key" type="submit">Add link</button><button class="key alt" type="button" id="add-cancel">Cancel</button></div>
+    </form>
+  </dialog>
+  <dialog id="setup-dialog" aria-labelledby="setup-h">
+    <h2 id="setup-h">Save these personal links?</h2>
+    <p>They will be saved in this browser only. Check that each address is right before you save.</p>
+    <dl id="setup-list"></dl>
+    <div class="actions"><button class="key" type="button" id="setup-save">Save links</button><button class="key alt" type="button" id="setup-cancel">Don't save</button></div>
+  </dialog>
+
+  <script src="/js/panel.js"></script>
+  <script src="/js/app.js"></script>
 </body>
 </html>

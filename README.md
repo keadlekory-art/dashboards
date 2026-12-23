@@ -2,7 +2,10 @@
 
 A static landing page that lists every dashboard as a card. Live at https://dashboards.korykeadle.com/ (password gate). Includes the Grok dashboard under /grok-dashboard/ a browser start page under /start-page/ and a weather dashboard under /weather/.
 
-Everything on the page comes from **dashboards.json**. Adding a dashboard means adding one entry.
+The buttons and library come from **dashboards.json**: `pads` (creative tools, keys 1-9), `files` (mail and files) and `dashboards` (library). The Grok, Claude and Gemini panels are in `index.html`, and the last two have pages under /claude-dashboard/ and /gemini-dashboard/.
+
+Personal links are saved in each browser and are never stored here, because this repository is public. Do not add bank or retirement links to it.
+Adding a dashboard means adding one entry.
 
 ## Add a dashboard
 
@@ -53,6 +56,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 ## Files
 
 - `index.html`: page structure
-- `css/style.css`: dark theme (matches the Grok Dashboard)
-- `js/app.js`: renders cards, category chips and search (press `/` to focus search)
+- `css/style.css`: sampler front-panel theme (home, Claude and Gemini pages)
+- `js/panel.js`: icons and waveforms
+- `js/app.js`: renders cards, category chips and search (press `/` for Google search)
 - `dashboards.json`: the data
