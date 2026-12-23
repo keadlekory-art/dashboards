@@ -131,6 +131,16 @@
       "access": "public"
     },
     {
+      "name": "East Asian Massage",
+      "description": "Business expenses by category and receipt. Opens with its own passcode.",
+      "url": "https://dashboards.korykeadle.com/east-asian-massage/",
+      "category": "Dashboards",
+      "bot": "Dashboard Manager",
+      "icon": "🧾",
+      "updated": "2026-12-23",
+      "access": "public"
+    },
+    {
       "name": "Weather",
       "description": "Current conditions, 24-hour and 7-day forecast, National Weather Service alerts, and an animated NEXRAD Doppler radar loop with GOES infrared and visible satellite layers. Search any city or use your location.",
       "url": "https://dashboards.korykeadle.com/weather/",

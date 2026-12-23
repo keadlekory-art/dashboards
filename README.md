@@ -1,6 +1,6 @@
 # Kory's Dashboards (hub)
 
-A static landing page that lists every dashboard as a card. Live at https://dashboards.korykeadle.com/ (password gate). Includes the Grok dashboard under /grok-dashboard/ a browser start page under /start-page/ and a weather dashboard under /weather/.
+A static landing page that lists every dashboard as a card. Live at https://dashboards.korykeadle.com/ (password gate). Includes the Grok dashboard under /grok-dashboard/ a browser start page under /start-page/ a weather dashboard under /weather/, and an encrypted expense page under /east-asian-massage/ (it has its own passcode; see the comment in that file before editing).
 
 The buttons and library come from **dashboards.json**: `pads` (creative tools, keys 1-9), `files` (mail and files) and `dashboards` (library). The Grok, Claude and Gemini panels are in `index.html`, and the last two have pages under /claude-dashboard/ and /gemini-dashboard/.
 
