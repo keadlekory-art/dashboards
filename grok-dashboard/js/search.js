@@ -1032,6 +1032,55 @@ const RESEARCH_CHUNKS = [
     title: "My AI Apps",
     text: "Quick links to Kory's AI apps: Grok for chat, image and video generation; Gemini for research and writing; Google Flow for AI filmmaking; Artlist for music, SFX, stock footage and AI tools; ElevenLabs for AI voice and text-to-speech; and Google Labs Project Genie for generating interactive, explorable worlds.",
     link: "index.html#ai-apps"
+  },
+  {
+    id: "scout-higgsfield-launches-kling-4-5-preview",
+    bot: "AI Tools Scout",
+    title: "Higgsfield launches Kling 4.5 Preview (Dec 24)",
+    text: "Kuaishou's Kling 4.5 Preview is live on Higgsfield, generating one continuous multi-shot AI video up to 45 seconds with native dialogue, music, and SFX from a single prompt, plus a 480p Draft Mode to test framing and cuts before rendering 1080p.",
+    link: "bots/ai-tools-scout.html#higgsfield-launches-kling-4-5-preview"
+  },
+  {
+    id: "scout-ideogram-4-6-layerize",
+    bot: "AI Tools Scout",
+    title: "Ideogram 4.6 Layerize (Dec 24)",
+    text: "Ideogram 4.6 Layerize splits flat 1K or 2K images into separate transparent foreground layers, a cleanly filled-in background, and optional editable text layers in about 37 seconds ($0.04/image + $0.03/layer, capped at $0.94). Useful for movie posters, title cards, thumbnails, and compositing.",
+    link: "bots/ai-tools-scout.html#ideogram-4-6-layerize"
+  },
+  {
+    id: "scout-openai-sound-generation-chatgpt-codex",
+    bot: "AI Tools Scout",
+    title: "OpenAI adds sound generation to ChatGPT and Codex (Dec 24)",
+    text: "Paid ChatGPT plans on web and desktop (Work with higher reasoning) can generate and layer stereo sound effects, ambience, instrumental music, and speech timed to specific moments in a scene, with plain-English adjustments. No vocal songs, voice cloning, or API yet.",
+    link: "bots/ai-tools-scout.html#openai-sound-generation-chatgpt-codex"
+  },
+  {
+    id: "scout-inworld-voice-isolator-v1-5",
+    bot: "AI Tools Scout",
+    title: "Inworld Voice Isolator v1.5 (Dec 24)",
+    text: "Open-source Apache 2.0 48 kHz audio cleanup model that runs locally: separates stereo vocals from instrumentals, keeps main speaker or all speakers, and preserves natural room reverb. Useful for voiceover cleanup and archival interview restoration.",
+    link: "bots/ai-tools-scout.html#inworld-voice-isolator-v1-5"
+  },
+  {
+    id: "scout-zyphra-releases-zonos3-small",
+    bot: "AI Tools Scout",
+    title: "Zyphra releases ZONOS3-Small (Dec 24)",
+    text: "Open-weight Apache 2.0 audio model (61B total, 3.9B active MoE) for 44.1 kHz text-to-speech, voice cloning, voice design from text prompts, and sound effects with inline delivery cues like laughs or background sounds.",
+    link: "bots/ai-tools-scout.html#zyphra-releases-zonos3-small"
+  },
+  {
+    id: "scout-synthesia-boosts-video-allowances-35-percent",
+    bot: "AI Tools Scout",
+    title: "Synthesia boosts video allowances 35% on Starter and Pro (Dec 24)",
+    text: "Synthesia increased estimated annual video allowances with no price change: Starter up to ~35 videos/year (from ~24) and Pro up to ~130 videos/year (from ~96), following a New Year Pro promo drop to $44/month.",
+    link: "bots/ai-tools-scout.html#synthesia-boosts-video-allowances-35-percent"
+  },
+  {
+    id: "scout-tip-2026-12-24",
+    bot: "AI Tools Scout",
+    title: "Practical tip: Build a three-layer sound bed before you lock your edit (Dec 24)",
+    text: "Split scene audio into three tracks in your editor or Logic Pro: clean dialogue in the center, a steady ambient bed underneath (room tone, wind, rain), and timed sound effects on key beats so cuts between AI video clips feel seamless.",
+    link: "bots/ai-tools-scout.html#tip-2026-12-24"
   }
 ];
 
