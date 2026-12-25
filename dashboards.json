@@ -60,6 +60,13 @@
       "icon": "studio",
       "description": "Apple's Final Cut Pro, Logic Pro and Pixelmator Pro",
       "color": "#b58cf0"
+    },
+    {
+      "name": "Kory's Trivia Lounge",
+      "url": "https://phone-trivia-q340.onrender.com/",
+      "icon": "game",
+      "description": "Family trivia with phones as controllers. Needs the family password",
+      "color": "#d9ae78"
     }
   ],
   "files": [

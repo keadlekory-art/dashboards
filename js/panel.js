@@ -10,6 +10,7 @@ window.Panel = (function () {
     claude: '<path d="M4 4h16v12h-8l-4.5 4v-4H4z"/><path d="M8 8.5h8M8 11.7h5"/>',
     work: '<rect x="3" y="8" width="18" height="11.5" rx="1.5"/><path d="M8.5 8V4.5h7V8M3 13h18M12 12v2.5"/>',
     studio: '<path d="M6 3.5v17M12 3.5v17M18 3.5v17"/><path d="M4 15h4M10 8h4M16 13h4" stroke-width="3.6"/>',
+    game: '<rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M8 10.2v4.600M5.700 12.5h4.600M15 14.200h.01M18 11h.01"/>',
     folder: '<path d="M3 6h6.5l2 2.5H21V19H3z"/><path d="M3 11.5h18"/>',
     mail: '<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
     cloud: '<path d="M7 18.5a4 4 0 0 1-.500-8 5.5 5.5 0 0 1 10.6-1 4.5 4.5 0 0 1-.600 9z"/>',
