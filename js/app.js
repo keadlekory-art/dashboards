@@ -154,7 +154,7 @@
   }
 
   $('year').textContent = new Date().getFullYear();
-  fetch('dashboards.json', { cache: 'no-cache' })
+  fetch('/dashboards.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw new Error('error ' + r.status); return r.json(); })
     .then(function (data) {
       state.data = data;

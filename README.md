@@ -2,7 +2,7 @@
 
 A static landing page that lists every dashboard as a card. Live at https://dashboards.korykeadle.com/ (password gate). Includes the Grok dashboard under /grok-dashboard/ a browser start page under /start-page/ a weather dashboard under /weather/, and an encrypted expense page under /east-asian-massage/ (it has its own passcode; see the comment in that file before editing).
 
-The buttons and library come from **dashboards.json**: `pads` (creative tools, keys 1-9), `files` (mail and files) and `dashboards` (library). The Grok, Claude and Gemini panels are in `index.html`, and the last two have pages under /claude-dashboard/ and /gemini-dashboard/.
+The buttons and library on the previous home page (/classic/) come from **dashboards.json**: `pads` (creative tools, keys 1-9), `files` (mail and files) and `dashboards` (library). The Grok, Claude and Gemini panels are in `classic/index.html`, and the last two have pages under /claude-dashboard/ and /gemini-dashboard/.
 
 Personal links are saved in each browser and are never stored here, because this repository is public. Do not add bank or retirement links to it.
 Adding a dashboard means adding one entry.
@@ -55,7 +55,8 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ## Files
 
-- `index.html`: page structure
+- `index.html`: the home page, one self-contained file (tasks, hours and quick links are saved in each browser)
+- `classic/index.html`: the previous home page, with Notes, Personal links, Library and About Me. It uses the css, js and dashboards.json files below
 - `css/style.css`: sampler front-panel theme (home, Claude and Gemini pages)
 - `js/panel.js`: icons and waveforms
 - `js/app.js`: renders cards, category chips and search (press `/` for Google search)
