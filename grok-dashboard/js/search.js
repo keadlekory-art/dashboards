@@ -1214,6 +1214,41 @@ const RESEARCH_CHUNKS = [
     title: "Practical tip: Rehearse your camera move with your phone and use it as a motion reference (Dec 29)",
     text: "Film a smooth 5 to 8 second camera move with your phone (push-in or half-orbit), upload it as a video reference in models like Muse Video 2 or MAGI-2.5 along with character and set images, and prompt: follow the camera movement of the reference video only, do not copy its room, objects, or lighting. One move per shot; test short first.",
     link: "bots/ai-tools-scout.html#tip-2026-12-29"
+  },
+  {
+    id: "scout-unsloth-creative-studio",
+    bot: "AI Tools Scout",
+    title: "Unsloth Creative Studio: free local app for images, video, and audio on Mac (Dec 30)",
+    text: "Free open-source desktop app for Apple Silicon Mac, Windows, Linux: image generation and editing (FLUX.3, Qwen-Image), picture-to-video with sound (MiniMax-H3, LTX-2.5), text-to-speech, voice cloning from about 10 seconds, sound effects, songs, stem splitting, all local with no credits. MiniMax-H3 open-weight license excludes the US, EU, UK, South Korea, so use LTX-2.5 for video.",
+    link: "bots/ai-tools-scout.html#unsloth-creative-studio"
+  },
+  {
+    id: "scout-qwen-image-3-5",
+    bot: "AI Tools Scout",
+    title: "Alibaba releases Qwen-Image-3.5 for long chains of image edits (Dec 30)",
+    text: "Image generation and editing model that stays consistent through 100+ edit rounds, takes up to 10 reference images, outputs transparent RGBA images. API on QwenCloud and Alibaba Cloud: about $0.012 per 1K image, $0.024 at 2K, plus $0.008 per input image.",
+    link: "bots/ai-tools-scout.html#qwen-image-3-5"
+  },
+  {
+    id: "scout-openart-kling-animation-challenge",
+    bot: "AI Tools Scout",
+    title: "OpenArt x Kling animation challenge: $28,000 in prizes, due Jan 14 (Dec 30)",
+    text: "Original animated pilot, trailer, or proof of concept, 45 seconds to 3 minutes, made with Kling 4.5 Preview on OpenArt. Any animation style. $5,000 grand prize plus genre and artistic achievement awards. Deadline January 14, 2027, 11:59 PM Pacific.",
+    link: "bots/ai-tools-scout.html#openart-kling-animation-challenge"
+  },
+  {
+    id: "scout-reminder-elevenlabs-default-voices-2026-12-30",
+    bot: "AI Tools Scout",
+    title: "Last call: ElevenLabs Default voices retire tomorrow, Dec 31 (Dec 30)",
+    text: "The 19 original ElevenLabs Default voices go away on New Year's Eve. Generate remaining lines today or switch characters to the suggested Infinity replacement voices.",
+    link: "bots/ai-tools-scout.html#reminder-elevenlabs-default-voices-2026-12-30"
+  },
+  {
+    id: "scout-tip-2026-12-30",
+    bot: "AI Tools Scout",
+    title: "Practical tip: Build your start frames as an edit chain from one master image (Dec 30)",
+    text: "Make one master frame in Gemini (Nano Banana) with character, lighting, wardrobe right. Create each shot's start frame by editing in the same chat, one change per request, saving numbered versions. If the face or costume drifts, go back to the master or last good version and redo the edit. Use the frames as first frames in Flow for consistent shots.",
+    link: "bots/ai-tools-scout.html#tip-2026-12-30"
   }
 ];
 
