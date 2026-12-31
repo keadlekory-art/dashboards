@@ -1249,6 +1249,55 @@ const RESEARCH_CHUNKS = [
     title: "Practical tip: Build your start frames as an edit chain from one master image (Dec 30)",
     text: "Make one master frame in Gemini (Nano Banana) with character, lighting, wardrobe right. Create each shot's start frame by editing in the same chat, one change per request, saving numbered versions. If the face or costume drifts, go back to the master or last good version and redo the edit. Use the frames as first frames in Flow for consistent shots.",
     link: "bots/ai-tools-scout.html#tip-2026-12-30"
+  },
+  {
+    id: "scout-bytedance-seedworld-preview",
+    bot: "AI Tools Scout",
+    title: "ByteDance previews SeedWorld programmable world model (Dec 31)",
+    text: "SeedWorld 1.0 Preview (Dec 29): world model with generated sound, drag objects to set motion paths, control characters by keyboard, mouse, or language, separate camera and time control. Invite-only for enterprise partners, waitlist for others; demos are ByteDance's own.",
+    link: "bots/ai-tools-scout.html#bytedance-seedworld-preview"
+  },
+  {
+    id: "scout-videoo-agentic-editor-rollout",
+    bot: "AI Tools Scout",
+    title: "Videoo AI-assisted desktop video editor public rollout starts Dec 31 (Dec 31)",
+    text: "Agentic video editor for Mac and Windows: describe the edit and the AI finds shots, trims, balances sound, syncs captions; refine on a timeline. Manual editing free; free plan 500 AI credits/month, no watermark; Pro $20/month. iMovie alternative to experiment with.",
+    link: "bots/ai-tools-scout.html#videoo-agentic-editor-rollout"
+  },
+  {
+    id: "scout-higgsfield-sale-ends-jan-3",
+    bot: "AI Tools Scout",
+    title: "Higgsfield discounts on Kling 4.5, HappyWan, Muse end Jan 3 (Dec 31)",
+    text: "Higgsfield pricing page: up to 68% off Kling 4.5, 70% off HappyWan, 64% off Muse generation prices until January 3, 2027, plus up to 70% off premium plans. Plans renew at regular price.",
+    link: "bots/ai-tools-scout.html#higgsfield-sale-ends-jan-3"
+  },
+  {
+    id: "scout-krea-originals-03-aftertaste",
+    bot: "AI Tools Scout",
+    title: "Krea Originals 03: AFTERTASTE short film with breakdown (Dec 31)",
+    text: "Krea released AFTERTASTE, a short film by studio Mirai about a dinner where every dish changes the diners, with a step-by-step X thread on how the shots were made. Good behind-the-scenes production workflow study.",
+    link: "bots/ai-tools-scout.html#krea-originals-03-aftertaste"
+  },
+  {
+    id: "scout-higgsfield-53-minute-anime",
+    bot: "AI Tools Scout",
+    title: "Higgsfield's 53-minute anime: 8 people, 3 days, about $60,000 (Dec 31)",
+    text: "Higgsfield says a team of 8 used Claude Opus 5.6 and Higgsfield Anime Studio to make a 53-minute anime from four fairy tales in 3 days for about $60,000, roughly $1,100 per finished minute. Cost reality check for long-form AI film.",
+    link: "bots/ai-tools-scout.html#higgsfield-53-minute-anime"
+  },
+  {
+    id: "scout-reminder-elevenlabs-default-voices-2026-12-31",
+    bot: "AI Tools Scout",
+    title: "Today: ElevenLabs Default voices retire Dec 31 (Dec 31)",
+    text: "Last day for the 19 original ElevenLabs Default voices. Generate last lines or switch characters to the suggested Infinity replacement voices.",
+    link: "bots/ai-tools-scout.html#reminder-elevenlabs-default-voices-2026-12-31"
+  },
+  {
+    id: "scout-tip-2026-12-31",
+    bot: "AI Tools Scout",
+    title: "Practical tip: Cut a 60-second showreel from your 2026 videos (Dec 31)",
+    text: "Pick 6-10 strongest shots from your YouTube videos, open with the best 5 seconds, 3-6 seconds per shot, 60-90 seconds total, one music track cut on the beat, captions naming tools (Flow, Veo, ElevenLabs), end card with name, AI filmmaker description, channel link. Feature on YouTube channel; link it in job applications.",
+    link: "bots/ai-tools-scout.html#tip-2026-12-31"
   }
 ];
 
