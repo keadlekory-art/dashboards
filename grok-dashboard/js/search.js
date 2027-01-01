@@ -1298,6 +1298,55 @@ const RESEARCH_CHUNKS = [
     title: "Practical tip: Cut a 60-second showreel from your 2026 videos (Dec 31)",
     text: "Pick 6-10 strongest shots from your YouTube videos, open with the best 5 seconds, 3-6 seconds per shot, 60-90 seconds total, one music track cut on the beat, captions naming tools (Flow, Veo, ElevenLabs), end card with name, AI filmmaker description, channel link. Feature on YouTube channel; link it in job applications.",
     link: "bots/ai-tools-scout.html#tip-2026-12-31"
+  },
+  {
+    id: "scout-kling-new-year-offer-2027",
+    bot: "AI Tools Scout",
+    title: "Kling New Year offer on Kling 4.5 Preview 1080p (Jan 1)",
+    text: "From Jan 1 through Jan 28, 2027 (Pacific time), Kling promotion on Kling 4.5 Preview 1080p on web and app; new users from $0.043 per second.",
+    link: "bots/ai-tools-scout.html#kling-new-year-offer-2027"
+  },
+  {
+    id: "scout-pixverse-cinematic-mode-chatgpt",
+    bot: "AI Tools Scout",
+    title: "PixVerse Cinematic Mode in ChatGPT (Jan 1)",
+    text: "PixVerse plugin for ChatGPT turns one story idea and reference images into a script, shot plan, sound design, and finished short film. Pricing not disclosed; useful for rough versions of a story.",
+    link: "bots/ai-tools-scout.html#pixverse-cinematic-mode-chatgpt"
+  },
+  {
+    id: "scout-meta-spacetimer-reshoot",
+    bot: "AI Tools Scout",
+    title: "Meta Spacetimer reshoots existing video (Jan 1)",
+    text: "Meta Spacetimer and Spacetimer-Nano reshoot a short 480p video with a new camera path and time: bullet time, freeze, slow motion, reversal. Noncommercial research only; Nano needs a 40 GB GPU.",
+    link: "bots/ai-tools-scout.html#meta-spacetimer-reshoot"
+  },
+  {
+    id: "scout-nvidia-sceneanything-video-to-3d",
+    bot: "AI Tools Scout",
+    title: "NVIDIA SceneAnything turns video into editable 3D Blender scene (Jan 1)",
+    text: "NVIDIA research project SceneAnything converts recorded or generated video into an editable Blender scene with separate objects, materials, lighting, and motion; explore new viewpoints, relight, move or remove objects.",
+    link: "bots/ai-tools-scout.html#nvidia-sceneanything-video-to-3d"
+  },
+  {
+    id: "scout-qwen-audio-4-timed-dialogue",
+    bot: "AI Tools Scout",
+    title: "Alibaba Qwen-Audio-4 timed dialogue and voice (Jan 1)",
+    text: "Alibaba released Qwen-Audio-4 speech models (Dec 30): TTS in 138 languages, independent control of voice and speaking style, target audio duration for dubbing and dialogue. Hosted API on QwenCloud and Alibaba Cloud Model Studio.",
+    link: "bots/ai-tools-scout.html#qwen-audio-4-timed-dialogue"
+  },
+  {
+    id: "scout-reminder-2027-01-01",
+    bot: "AI Tools Scout",
+    title: "Reminder: ElevenLabs Default voices gone; California AI disclosure rule for model hosts (Jan 1)",
+    text: "As of Jan 1, 2027, ElevenLabs original Default voices are no longer accessible; use Infinity voices marked ∞. California rule for sites hosting downloadable AI models requires AI disclosures starting Jan 1. Higgsfield holiday discounts end Jan 3.",
+    link: "bots/ai-tools-scout.html#reminder-2027-01-01"
+  },
+  {
+    id: "scout-tip-2027-01-01",
+    bot: "AI Tools Scout",
+    title: "Practical tip: Show what a character feels through one small action (Jan 1)",
+    text: "Describe visible actions instead of naming emotions. Decide what character wants and hides, write two small beats (fisherman polishes a glass, pauses, looks toward door), generate a short performance from existing character image, simplify if acting is too big.",
+    link: "bots/ai-tools-scout.html#tip-2027-01-01"
   }
 ];
 
